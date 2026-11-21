@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ay Işığım Camping | Adrasan – Kumluca Kamp Alanı</title>
+  <meta name="description" content="Ay Işığım Camping: Adrasan, Kumluca'da orman ile denizin buluştuğu kamp ve glamping alanı. Çadır, glamping, kamp ateşi ve yıldızlı geceler.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="frame">
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <a href="#" class="logo" aria-label="Ay Işığım Camping">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z"/>
+        <path d="M37 13a8 8 0 1 0 6 13 9.5 9.5 0 0 1-6-13Z"/>
+        <path d="M14 46 28 24l14 22M28 24v22M23 46l5-8 5 8"/>
+        <path d="M44 46V33M40.5 38 44 33l3.5 5M41 42l3-4 3 4"/>
+        <path d="M12 51c3-2 5-2 8 0s5 2 8 0 5-2 8 0 5 2 8 0 5-2 8 0"/>
+      </svg>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#" class="active">Anasayfa</a>
+      <a href="#konaklama">Konaklama</a>
+      <a href="#etkinlikler">Etkinlikler</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+
+    <div class="header-right">
+      <span class="weather" title="Adrasan hava durumu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17a4 4 0 1 1 .8-7.9A5.5 5.5 0 0 1 18.5 11 3 3 0 0 1 18 17Z"/></svg>
+        <span id="temp">18°C</span>
+      </span>
+      <a href="#rezervasyon" class="hr-link">Rezervasyon</a>
+      <span class="sep"></span>
+      <button class="lang" type="button">TR</button>
+      <button class="burger" id="burger" aria-label="Menüyü aç"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- ============ HERO SLIDER ============ -->
+  <section class="hero" id="hero">
+    <div class="slide is-active" style="--img:url('https://images.unsplash.com/photo-1487730116645-74489c95b41b?w=2000&q=80')">
+      <div class="slide-content">
+        <h1>Ay Işığında<br>Kamp</h1>
+        <p>Adrasan'ın çam ormanlarında, yıldızların altında unutulmaz geceler. Doğanın sesine kulak verin.</p>
+        <a href="#rezervasyon" class="btn">Müsaitlik Sorgula</a>
+      </div>
+    </div>
+    <div class="slide" style="--img:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=2000&q=80')">
+      <div class="slide-content">
+        <h1>Orman ve<br>Deniz</h1>
+        <p>Çadırınızdan birkaç adımda turkuaz koylar. Sabah denizde, akşam kamp ateşi başında.</p>
+        <a href="#rezervasyon" class="btn">Müsaitlik Sorgula</a>
+      </div>
+    </div>
+    <div class="slide" style="--img:url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=2000&q=80')">
+      <div class="slide-content">
+        <h1>Özgürlüğü<br>Yaşa</h1>
+        <p>Doğanın gerçek güzelliğini deneyimleyin, aileniz ve dostlarınızla yeni anılar biriktirin.</p>
+        <a href="#rezervasyon" class="btn">Müsaitlik Sorgula</a>
+      </div>
+    </div>
+
+    <button class="arrow prev" aria-label="Önceki">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12H4m6-6-6 6 6 6"/></svg>
+    </button>
+    <button class="arrow next" aria-label="Sonraki">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+    </button>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <!-- ============ GRID ============ -->
+  <main class="grid">
+
+    <!-- Row 1: image + booking form -->
+    <div class="row row-a" id="rezervasyon">
+      <figure class="tile reveal" style="--img:url('https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=1200&q=80')">
+        <figcaption>Her gün yeni, ilham veren<br>bir yer keşfedin</figcaption>
+      </figure>
+
+      <form class="booking reveal" id="booking">
+        <div class="field">
+          <label for="checkin"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 10h17M8 3v4m8-4v4"/></svg>Giriş</label>
+          <input type="date" id="checkin" required>
+        </div>
+        <div class="field">
+          <label for="checkout"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 10h17M8 3v4m8-4v4"/></svg>Çıkış</label>
+          <input type="date" id="checkout" required>
+        </div>
+        <div class="field">
+          <label for="guests"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Misafir</label>
+          <select id="guests">
+            <option>1 Yetişkin</option>
+            <option selected>2 Yetişkin</option>
+            <option>3 Yetişkin</option>
+            <option>4 Yetişkin</option>
+            <option>2 Yetişkin + 1 Çocuk</option>
+            <option>2 Yetişkin + 2 Çocuk</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="acc"><svg viewBox="0 0 24 24"><path d="M3 20 12 5l9 15ZM12 5v15m-3 0 3-5 3 5"/></svg>Konaklama</label>
+          <select id="acc">
+            <option>Farketmez</option>
+            <option>Kendi Çadırım</option>
+            <option>Hazır Çadır</option>
+            <option>Glamping Çadır</option>
+            <option>Karavan</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-outline">Müsaitlik Sorgula</button>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </form>
+    </div>
+
+    <!-- Row 2: text + image -->
+    <div class="row row-b">
+      <div class="text-block reveal">
+        <h2>Hayalinizdeki tatili şimdi planlayın</h2>
+        <p>Adrasan Koyu'na komşu, çam ağaçlarının gölgesinde huzurlu bir kamp alanı. Kendi çadırınızla gelin ya da her şeyi hazır glamping çadırlarımızda konaklayın; sıcak duş, temiz tuvaletler ve elektrik her zaman yanınızda.</p>
+        <a href="#rezervasyon" class="btn">Hemen Rezervasyon</a>
+      </div>
+      <figure class="tile reveal" style="--img:url('https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1200&q=80')">
+        <figcaption>Kendi cennet köşenizi<br>bulun</figcaption>
+      </figure>
+    </div>
+
+    <!-- Banner -->
+    <section class="banner reveal" id="etkinlikler" style="--img:url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=2000&q=80')">
+      <h2 class="center">Kamp Ateşi<br>Akşamları</h2>
+    </section>
+
+    <!-- Row 3: image + accommodation -->
+    <div class="row row-a" id="konaklama">
+      <figure class="tile reveal" style="--img:url('https://images.unsplash.com/photo-1499696010180-025ef6e1a8f9?w=1200&q=80')">
+        <figcaption>Konfor alanınızın<br>dışına çıkın</figcaption>
+      </figure>
+
+      <div class="acc-info reveal">
+        <h3>Glamping Çadır</h3>
+        <p class="meta">Orman Bölgesi · 2–4 kişi · 20 m²</p>
+        <p>Gerçek yataklar, yumuşak tekstiller ve özel ahşap verandasıyla kampın keyfini konforla birleştirin. Sabah kahvenizi çam kokusu eşliğinde için, akşamları denizden gelen meltemle dinlenin.</p>
+        <ul class="amenities" aria-label="Olanaklar">
+          <li title="Çadır"><svg viewBox="0 0 24 24"><path d="M2 20 12 5l10 15ZM12 5v15m-3 0 3-5 3 5"/></svg></li>
+          <li title="Kamp ateşi"><svg viewBox="0 0 24 24"><path d="M12 3c1 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8ZM4 21l16-3M4 18l16 3"/></svg></li>
+          <li title="Sıcak duş"><svg viewBox="0 0 24 24"><path d="M5 21V7a3 3 0 0 1 6 0v1M7.5 8h7M8 12v1m3-1v1m3-1v1m-6 3v1m3-1v1m3-1v1"/></svg></li>
+          <li title="Wi-Fi"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r=".8"/></svg></li>
+          <li title="Restoran"><svg viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2 1-3 4-3 8h3"/></svg></li>
+          <li title="Yatak"><svg viewBox="0 0 24 24"><path d="M3 19V6m0 8h18v5m0-5v-2a3 3 0 0 0-3-3h-7v5M6.5 11.5a1.5 1.5 0 1 0 0-.01"/></svg></li>
+          <li title="Plaj"><svg viewBox="0 0 24 24"><path d="M12 10v11M3 10a9 9 0 0 1 18 0ZM8 10a4 7 0 0 1 8 0M3 21h18"/></svg></li>
+          <li title="Elektrik"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M13 7l-4 6h4l-2 4"/></svg></li>
+          <li title="Otopark"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M10 17V8h3a2.5 2.5 0 0 1 0 5h-3"/></svg></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Row 4: text + image -->
+    <div class="row row-b">
+      <div class="text-block reveal">
+        <h2>Kendi cennetinizde uyanın</h2>
+        <p>Güne çadırınızın kapısını açıp dağ manzarasına bakarak başlayın. Olimpos Beydağları'nın eteklerinde, Likya Yolu'nun hemen yanında; yürüyüş, dalış, tekne turu ve gün batımı için ideal bir üs.</p>
+        <a href="#rezervasyon" class="btn">Hemen Rezervasyon</a>
+      </div>
+      <figure class="tile reveal" style="--img:url('https://images.unsplash.com/photo-1532339142463-fd0a8979791a?w=1200&q=80')">
+        <figcaption>Her gün yeni bir manzara<br>keşfedin</figcaption>
+      </figure>
+    </div>
+
+    <!-- Banner -->
+    <section class="banner reveal" id="galeri" style="--img:url('https://images.unsplash.com/photo-1475483768296-6163e08872a1?w=2000&q=80')">
+      <h2 class="left">Yıldızlı<br>Geceler</h2>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" id="iletisim">
+    <div class="footer-cols">
+      <div>
+        <h4>Ay Işığım Camping</h4>
+        <p>Adrasan'da orman ile denizin buluştuğu noktada; çadır, karavan ve glamping için ihtiyacınız olan her şey burada. Çadırınızı kurun, gerisini doğaya bırakın.</p>
+        <h4 class="mt">Bizi Takip Edin</h4>
+        <div class="social">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8Z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+          <a href="#" aria-label="TripAdvisor"><svg viewBox="0 0 24 24"><circle cx="7" cy="13" r="3.5"/><circle cx="17" cy="13" r="3.5"/><path d="M3 8.5h18M7 8.5c3-2.5 7-2.5 10 0M12 16.5l-1.5-2M12 16.5l1.5-2"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2Z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>İletişim</h4>
+        <ul class="contact">
+          <li>A: Adrasan, Kumluca / Antalya</li>
+          <li>T: +90 5XX XXX XX XX</li>
+          <li>WhatsApp ile yazın</li>
+          <li>E: info@ayisigimcamping.com</li>
+        </ul>
+        <a class="map-link" href="https://share.google/O5Tx5RQoP90Hpa1se" target="_blank" rel="noopener">Haritada Bul
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h18m-6-6 6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div>
+        <h4>Bağlantılar</h4>
+        <ul class="links">
+          <li><a href="#">Hakkımızda</a></li>
+          <li><a href="#konaklama">Konaklama</a></li>
+          <li><a href="#etkinlikler">Çevredeki Aktiviteler</a></li>
+          <li><a href="#rezervasyon">Rezervasyon</a></li>
+          <li><a href="#iletisim">İletişim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Bülten</h4>
+        <p>Bültenimize kayıt olun, kampanya ve etkinliklerden ilk siz haberdar olun.</p>
+        <form class="newsletter" id="newsletter">
+          <input type="email" placeholder="E-posta adresiniz" aria-label="E-posta adresiniz" required>
+          <button type="submit" aria-label="Kayıt ol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h18m-6-6 6 6-6 6"/></svg></button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span><a href="#">Kullanım Koşulları</a> | <a href="#">Gizlilik Politikası</a></span>
+      <span>© <span id="year">2026</span> Ay Işığım Camping. Tüm hakları saklıdır.</span>
+    </div>
+  </footer>
+
+</div>
+
+<button class="to-top" id="toTop" aria-label="Yukarı çık">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 15 6-6 6 6"/></svg>
+</button>
+
+<script src="js/main.js"></script>
+</body>
+</html>
