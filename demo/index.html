@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ay Işığım Camping | Adrasan – Kumluca Kamp Alanı</title>
   <meta name="description" content="Ay Işığım Camping: Adrasan, Kumluca'da orman ile denizin buluştuğu kamp ve glamping alanı. Çadır, glamping, kamp ateşi ve yıldızlı geceler.">
+  <link rel="icon" type="image/png" href="media/favicon.png">
+  <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+  <meta name="theme-color" content="#1a1f1b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -16,21 +19,15 @@
 
   <!-- ============ HEADER ============ -->
   <header class="header" id="header">
-    <a href="#" class="logo" aria-label="Ay Işığım Camping">
-      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z"/>
-        <path d="M37 13a8 8 0 1 0 6 13 9.5 9.5 0 0 1-6-13Z"/>
-        <path d="M14 46 28 24l14 22M28 24v22M23 46l5-8 5 8"/>
-        <path d="M44 46V33M40.5 38 44 33l3.5 5M41 42l3-4 3 4"/>
-        <path d="M12 51c3-2 5-2 8 0s5 2 8 0 5-2 8 0 5 2 8 0 5-2 8 0"/>
-      </svg>
+    <a href="#" class="logo" aria-label="Ay Işığım Camping – Anasayfa">
+      <img src="media/logo-400.webp" alt="Ay Işığım Camping – Antalya Kumluca" width="400" height="400">
     </a>
 
     <nav class="nav" id="nav">
       <a href="#" class="active">Anasayfa</a>
       <a href="#konaklama">Konaklama</a>
       <a href="#etkinlikler">Etkinlikler</a>
-      <a href="#galeri">Galeri</a>
+      <a href="adrasan.html">Adrasan</a>
       <a href="#iletisim">İletişim</a>
     </nav>
 
@@ -48,14 +45,15 @@
 
   <!-- ============ HERO SLIDER ============ -->
   <section class="hero" id="hero">
-    <div class="slide is-active" style="--img:url('https://images.unsplash.com/photo-1487730116645-74489c95b41b?w=2000&q=80')">
+    <div class="slide slide--video is-active" data-duration="12000">
+      <video class="slide-video" src="media/hero.mp4" poster="media/hero-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
       <div class="slide-content">
         <h1>Ay Işığında<br>Kamp</h1>
         <p>Adrasan'ın çam ormanlarında, yıldızların altında unutulmaz geceler. Doğanın sesine kulak verin.</p>
         <a href="#rezervasyon" class="btn">Müsaitlik Sorgula</a>
       </div>
     </div>
-    <div class="slide" style="--img:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=2000&q=80')">
+    <div class="slide" data-img="media/adrasan-koy.webp">
       <div class="slide-content">
         <h1>Orman ve<br>Deniz</h1>
         <p>Çadırınızdan birkaç adımda turkuaz koylar. Sabah denizde, akşam kamp ateşi başında.</p>
@@ -123,33 +121,36 @@
       </form>
     </div>
 
-    <!-- Row 2: text + image -->
-    <div class="row row-b">
+    <!-- Event teaser -->
+    <div class="row row-b" id="etkinlikler">
       <div class="text-block reveal">
-        <h2>Hayalinizdeki tatili şimdi planlayın</h2>
-        <p>Adrasan Koyu'na komşu, çam ağaçlarının gölgesinde huzurlu bir kamp alanı. Kendi çadırınızla gelin ya da her şeyi hazır glamping çadırlarımızda konaklayın; sıcak duş, temiz tuvaletler ve elektrik her zaman yanınızda.</p>
-        <a href="#rezervasyon" class="btn">Hemen Rezervasyon</a>
+        <span class="eyebrow">Etkinlik · 31 Aralık 2026 – 3 Ocak 2027</span>
+        <h2>Yılbaşı Özel Programı</h2>
+        <p>Yeni yıla doğanın kalbinde, sanatla merhaba deyin. 3 gece 4 gün boyunca sanat atölyeleri, sabah pilatesi, Likya Yolu yürüyüşleri, canlı müzikli gala gecesi ve ateş başı sohbetleri sizi bekliyor.</p>
+        <p class="teaser-meta"><span>3 gece 4 gün</span><span>Adrasan – Karaöz</span><span class="hot">Kontenjan sınırlı</span></p>
+        <a href="yilbasi.html" class="btn">Programı İncele</a>
       </div>
-      <figure class="tile reveal" style="--img:url('https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1200&q=80')">
-        <figcaption>Kendi cennet köşenizi<br>bulun</figcaption>
-      </figure>
+      <a class="tile tile-link reveal" href="yilbasi.html" style="--pos:center 55%" aria-label="Yılbaşı Özel Programı detayları" data-img="media/yilbasi-kutlama.webp">
+        <span class="tile-date"><b>31</b>Aralık</span>
+        <span class="caption">Sanat, doğa, müzik<br>ve eğlence</span>
+      </a>
     </div>
 
     <!-- Banner -->
-    <section class="banner reveal" id="etkinlikler" style="--img:url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=2000&q=80')">
+    <section class="banner reveal" id="kamp-atesi" style="--img:url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=2000&q=80')">
       <h2 class="center">Kamp Ateşi<br>Akşamları</h2>
     </section>
 
     <!-- Row 3: image + accommodation -->
     <div class="row row-a" id="konaklama">
-      <figure class="tile reveal" style="--img:url('https://images.unsplash.com/photo-1499696010180-025ef6e1a8f9?w=1200&q=80')">
-        <figcaption>Konfor alanınızın<br>dışına çıkın</figcaption>
+      <figure class="tile reveal" style="--pos:center 45%" data-img="media/kiralik-cadir.webp">
+        <figcaption>Çadırınız<br>bizden</figcaption>
       </figure>
 
       <div class="acc-info reveal">
-        <h3>Glamping Çadır</h3>
-        <p class="meta">Orman Bölgesi · 2–4 kişi · 20 m²</p>
-        <p>Gerçek yataklar, yumuşak tekstiller ve özel ahşap verandasıyla kampın keyfini konforla birleştirin. Sabah kahvenizi çam kokusu eşliğinde için, akşamları denizden gelen meltemle dinlenin.</p>
+        <h3>Kiralık Çadırlarımız</h3>
+        <p class="meta">Lüks çadır · Normal çadır · Çam ormanının içinde</p>
+        <p>Çadırınız yok mu? Hiç sorun değil. Kiralık çadırlarımızla, hiçbir ekipman taşımadan benzersiz bir kamp deneyimine ulaşabilirsiniz. Ahşap platformlar üzerine kurulu, sıcacık ışıklarla aydınlanan çadırlarımızda gerçek yataklarda uyuyun; sabah kahvenizi çam kokusu eşliğinde verandanızda için.</p>
         <ul class="amenities" aria-label="Olanaklar">
           <li title="Çadır"><svg viewBox="0 0 24 24"><path d="M2 20 12 5l10 15ZM12 5v15m-3 0 3-5 3 5"/></svg></li>
           <li title="Kamp ateşi"><svg viewBox="0 0 24 24"><path d="M12 3c1 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8ZM4 21l16-3M4 18l16 3"/></svg></li>
@@ -164,16 +165,19 @@
       </div>
     </div>
 
-    <!-- Row 4: text + image -->
-    <div class="row row-b">
+    <!-- Adrasan teaser -->
+    <div class="row row-b" id="adrasan">
       <div class="text-block reveal">
-        <h2>Kendi cennetinizde uyanın</h2>
-        <p>Güne çadırınızın kapısını açıp dağ manzarasına bakarak başlayın. Olimpos Beydağları'nın eteklerinde, Likya Yolu'nun hemen yanında; yürüyüş, dalış, tekne turu ve gün batımı için ideal bir üs.</p>
-        <a href="#rezervasyon" class="btn">Hemen Rezervasyon</a>
+        <span class="eyebrow">Bölge Rehberi</span>
+        <h2>Adrasan'ı keşfedin</h2>
+        <p>Bey Dağları'nın koruduğu hilal koy, tekneyle ulaşılan ıssız adalar, Likya Yolu'nun patikaları ve antik kentler. Suluada'dan Gelidonya Feneri'ne, Olimpos'tan sönmeyen alevleriyle Yanartaş'a; gündüz keşfedin, akşam çadırınıza dönün.</p>
+        <p class="teaser-meta"><span>20 gezilecek yer</span><span>Koylar &amp; plajlar</span><span>Tarih &amp; doğa</span></p>
+        <a href="adrasan.html" class="btn">Gezilecek Yerler</a>
       </div>
-      <figure class="tile reveal" style="--img:url('https://images.unsplash.com/photo-1532339142463-fd0a8979791a?w=1200&q=80')">
-        <figcaption>Her gün yeni bir manzara<br>keşfedin</figcaption>
-      </figure>
+      <a class="tile tile-link reveal" href="adrasan.html" aria-label="Adrasan'da gezilecek yerler" data-img="media/adrasan/adrasan-plaji.webp">
+        <span class="caption">Likya kıyılarının<br>saklı cenneti</span>
+        <span class="tile-credit">Foto: Bilgegezgintr · CC BY-SA 4.0</span>
+      </a>
     </div>
 
     <!-- Banner -->
@@ -187,6 +191,7 @@
   <footer class="footer" id="iletisim">
     <div class="footer-cols">
       <div>
+        <img class="footer-logo" src="media/logo-400.webp" alt="Ay Işığım Camping" width="400" height="400" loading="lazy">
         <h4>Ay Işığım Camping</h4>
         <p>Adrasan'da orman ile denizin buluştuğu noktada; çadır, karavan ve glamping için ihtiyacınız olan her şey burada. Çadırınızı kurun, gerisini doğaya bırakın.</p>
         <h4 class="mt">Bizi Takip Edin</h4>
@@ -214,7 +219,8 @@
         <ul class="links">
           <li><a href="#">Hakkımızda</a></li>
           <li><a href="#konaklama">Konaklama</a></li>
-          <li><a href="#etkinlikler">Çevredeki Aktiviteler</a></li>
+          <li><a href="yilbasi.html">Yılbaşı Programı</a></li>
+          <li><a href="adrasan.html">Adrasan Rehberi</a></li>
           <li><a href="#rezervasyon">Rezervasyon</a></li>
           <li><a href="#iletisim">İletişim</a></li>
         </ul>

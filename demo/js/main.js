@@ -3,17 +3,27 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
-  /* ---------- Hero slider ---------- */
+  /* Local background images live in data-img and are resolved against the page
+     (a relative url() inside --img would resolve against css/style.css). */
+  $$('[data-img]').forEach(el => {
+    el.style.setProperty('--img', `url('${new URL(el.dataset.img, document.baseURI).href}')`);
+  });
+
+  /* ---------- Hero slider (home page only) ---------- */
+  const hero = $('#hero');
+  if (hero) {
   const slides = $$('.slide');
   const dotsWrap = $('#dots');
   const DURATION = 6000;
   let current = 0;
   let timer;
 
+  const durationOf = i => Number(slides[i].dataset.duration) || DURATION;
+
   slides.forEach((_, i) => {
     const b = document.createElement('button');
     b.setAttribute('aria-label', `Slayt ${i + 1}`);
-    b.style.setProperty('--dur', DURATION + 'ms');
+    b.style.setProperty('--dur', durationOf(i) + 'ms');
     b.addEventListener('click', () => go(i));
     dotsWrap.appendChild(b);
   });
@@ -24,18 +34,24 @@
     dots[current].classList.remove('active');
     current = (i + slides.length) % slides.length;
     slides[current].classList.add('is-active');
+    // play only the active slide's video
+    slides.forEach((s, idx) => {
+      const v = s.querySelector('video');
+      if (!v) return;
+      if (idx === current) v.play().catch(() => {});
+      else v.pause();
+    });
     // restart progress animation
     void dots[current].offsetWidth;
     dots[current].classList.add('active');
     clearTimeout(timer);
-    timer = setTimeout(() => go(current + 1), DURATION);
+    timer = setTimeout(() => go(current + 1), durationOf(current));
   }
   $('.arrow.prev').addEventListener('click', () => go(current - 1));
   $('.arrow.next').addEventListener('click', () => go(current + 1));
 
   // swipe on touch devices
   let startX = null;
-  const hero = $('#hero');
   hero.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
   hero.addEventListener('touchend', e => {
     if (startX === null) return;
@@ -44,6 +60,7 @@
     startX = null;
   });
   go(0);
+  }
 
   /* ---------- Header + back-to-top on scroll ---------- */
   const header = $('#header');
@@ -91,7 +108,8 @@
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   $$('.reveal').forEach(el => io.observe(el));
 
-  /* ---------- Booking form ---------- */
+  /* ---------- Booking form (home page only) ---------- */
+  if ($('#booking')) {
   const fmt = d => d.toISOString().slice(0, 10);
   const today = new Date();
   const tomorrow = new Date(Date.now() + 864e5);
@@ -111,6 +129,7 @@
     $('#formMsg').textContent =
       `${nights} gece · ${$('#guests').value} · ${$('#acc').value} için talebiniz alındı. En kısa sürede dönüş yapacağız.`;
   });
+  }
 
   $('#newsletter').addEventListener('submit', e => {
     e.preventDefault();
@@ -127,6 +146,22 @@
       if (typeof t === 'number') $('#temp').textContent = Math.round(t) + '°C';
     })
     .catch(() => {});
+
+  /* ---------- New Year countdown ---------- */
+  const cd = $('#countdown');
+  if (cd) {
+    const target = new Date(cd.dataset.target).getTime();
+    const set = (u, v) => { $(`[data-unit="${u}"]`, cd).textContent = String(v).padStart(2, '0'); };
+    const tick = () => {
+      const diff = Math.max(0, target - Date.now());
+      set('d', Math.floor(diff / 864e5));
+      set('h', Math.floor(diff / 36e5) % 24);
+      set('m', Math.floor(diff / 6e4) % 60);
+      if (diff === 0) cd.closest('.event-card').classList.add('started');
+    };
+    tick();
+    setInterval(tick, 30000);
+  }
 
   $('#year').textContent = new Date().getFullYear();
 })();
