@@ -44,98 +44,106 @@
   </header>
 
   <!-- ============ PAGE HERO ============ -->
-  <section class="page-hero">
-    <video class="slide-video" src="media/hero.mp4" poster="media/hero-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <section class="page-hero" data-img="media/yilbasi-kutlama.webp">
     <div class="page-hero-content">
       <nav class="breadcrumb" aria-label="Sayfa yolu"><a href="index.html">Anasayfa</a><span>/</span><a href="index.html#etkinlikler">Etkinlikler</a><span>/</span>Yılbaşı</nav>
       <h1>Yılbaşı Özel<br>Programı</h1>
       <p>31 Aralık 2026 – 3 Ocak 2027 · 3 gece 4 gün · Adrasan – Karaöz</p>
-      <a href="#program" class="btn">Programı Gör</a>
+      <a href="#program" class="btn">Programı İncele</a>
     </div>
   </section>
 
   <main class="grid">
-    <!-- Program detail -->
-    <section class="event" id="program" aria-labelledby="yilbasi-title">
-      <div class="event-head">
-        <div class="event-intro reveal">
-          <span class="eyebrow">Program Detayı</span>
-          <h2 id="yilbasi-title">Yeni yıla doğanın kalbinde,<br>sanatla merhaba</h2>
-          <p>Sanat, doğa, müzik ve eğlence dolu 3 gece 4 günlük bir kamp. Atölyeler, pilates, Likya Yolu yürüyüşleri, gala gecesi ve sıcacık ateş başı akşamlarıyla yeni yıla güzel anılar biriktirerek girin.</p>
-          <ul class="event-tags" aria-label="Program temaları">
-            <li>Sanat</li><li>Doğa</li><li>Müzik</li><li>Eğlence</li>
-          </ul>
-        </div>
 
-        <aside class="event-card reveal" aria-label="Program bilgileri">
-          <dl class="event-meta">
-            <div>
-              <dt>Tarih</dt>
-              <dd>31 Aralık 2026 – 3 Ocak 2027</dd>
-            </div>
-            <div>
-              <dt>Süre</dt>
-              <dd>3 gece 4 gün</dd>
-            </div>
-            <div>
-              <dt>Konum</dt>
-              <dd>Adrasan – Karaöz / Antalya</dd>
-            </div>
-          </dl>
-          <div class="countdown" id="countdown" data-target="2026-12-31T00:00:00+03:00" aria-live="off">
-            <div><b data-unit="d">--</b><span>Gün</span></div>
-            <div><b data-unit="h">--</b><span>Saat</span></div>
-            <div><b data-unit="m">--</b><span>Dakika</span></div>
-          </div>
-          <p class="event-note">Resmî tatil ve hafta sonunu kapsar · <strong>Kontenjan sınırlı</strong></p>
-          <a href="#iletisim" class="btn btn-block">Bilgi &amp; Rezervasyon</a>
-        </aside>
+    <!-- Intro -->
+    <div class="row row-b">
+      <div class="text-block reveal">
+        <span class="eyebrow">Sanat · Doğa · Müzik · Eğlence</span>
+        <h2>Yeni yıla doğanın kalbinde merhaba deyin</h2>
+        <p>Çam ormanının içindeki çadırlarımızda, sanatla, müzikle ve güzel insanlarla dolu dört gün. Atölyelerde kendi eserinizi yaratın, sabahları pilatesle güne başlayın, Likya Yolu'nda yürüyün; gala gecesinde yeni yılı ateş başında, yıldızların altında karşılayın.</p>
+        <p class="teaser-meta"><span>3 gece 4 gün</span><span>Resmî tatil ve hafta sonu</span><span class="hot">Kontenjan sınırlı</span></p>
+        <a href="#iletisim" class="btn">Bilgi &amp; Rezervasyon</a>
       </div>
+      <figure class="tile reveal" style="--pos:26% center; --pos-m:40% center" data-img="media/hero-aile.webp">
+        <figcaption>Dört gün, dört farklı<br>deneyim</figcaption>
+      </figure>
+    </div>
 
-      <ol class="days">
-        <li class="day reveal">
-          <div class="day-date"><span class="day-num">31</span><span class="day-month">Aralık<br>Perşembe</span></div>
-          <h3>Varış &amp; Gala Gecesi</h3>
-          <ul>
-            <li>Kampa geliş ve yerleşme</li>
-            <li>Tanışma ve kamp oryantasyonu</li>
-            <li>Akşam Yılbaşı Gala Gecesi: özel menü, canlı müzik, eğlence ve geri sayım</li>
-          </ul>
-        </li>
-        <li class="day reveal">
-          <div class="day-date"><span class="day-num">01</span><span class="day-month">Ocak<br>Cuma</span></div>
-          <span class="day-badge">Resmî tatil</span>
-          <h3>Yeni Yılın İlk Sabahı</h3>
-          <ul>
-            <li>Serpme kahvaltı</li>
-            <li>Sabah pilatesi</li>
-            <li><em>Sanat atölyesi:</em> deri cüzdan ve çanta dikimi</li>
-            <li>Doğa yürüyüşü / Likya Yolu keşfi</li>
-            <li>Akşam yemeği ve şömine başı sohbetleri</li>
-          </ul>
-        </li>
-        <li class="day reveal">
-          <div class="day-date"><span class="day-num">02</span><span class="day-month">Ocak<br>Cumartesi</span></div>
-          <h3>Sanat Günü</h3>
-          <ul>
-            <li>Sabah pilatesi</li>
-            <li><em>Sanat atölyesi:</em> soya mumu döküm</li>
-            <li><em>Sanat atölyesi:</em> kurutulmuş çiçeklerden tablo yapımı</li>
-            <li>Akşam yemeği</li>
-            <li>Oyunlar, müzik ve ateş başı dinletisi</li>
-          </ul>
-        </li>
-        <li class="day reveal">
-          <div class="day-date"><span class="day-num">03</span><span class="day-month">Ocak<br>Pazar</span></div>
-          <h3>Kapanış</h3>
-          <ul>
-            <li>Keyifli bir kahvaltı</li>
-            <li>Kampın kapanış çemberi ve serbest zaman</li>
-            <li>Vedalaşma ve dönüş</li>
-          </ul>
-        </li>
-      </ol>
+    <!-- Countdown banner -->
+    <section class="banner banner--count reveal" data-img="media/hero-kamp.webp">
+      <div class="banner-inner" id="countdown" data-target="2026-12-31T00:00:00+03:00">
+        <span class="banner-eyebrow">31 Aralık 2026, Perşembe</span>
+        <h2>Yeni yıla<br><span data-unit="d">--</span> gün</h2>
+      </div>
     </section>
+
+    <!-- Day 1 -->
+    <div class="row row-a" id="program">
+      <figure class="tile reveal" style="--pos:40% center" data-img="media/hero-gece.webp">
+        <figcaption>Gala gecesi ve<br>geri sayım</figcaption>
+      </figure>
+      <div class="acc-info reveal">
+        <span class="eyebrow">1. Gün · 31 Aralık Perşembe</span>
+        <h3>Varış ve Yılbaşı Gala Gecesi</h3>
+        <ul class="program-list">
+          <li>Kampa geliş ve çadırlara yerleşme</li>
+          <li>Tanışma ve kamp oryantasyonu</li>
+          <li>Yılbaşı Gala Gecesi: özel menü, canlı müzik, eğlence ve geri sayım</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="row row-b">
+      <div class="text-block reveal">
+        <span class="eyebrow">2. Gün · 1 Ocak Cuma · Resmî tatil</span>
+        <h2>Yeni Yılın İlk Sabahı</h2>
+        <ul class="program-list">
+          <li>Çamların altında serpme kahvaltı</li>
+          <li>Sabah pilatesi</li>
+          <li>Sanat atölyesi: deri cüzdan ve çanta dikimi</li>
+          <li>Doğa yürüyüşü ve Likya Yolu keşfi</li>
+          <li>Akşam yemeği ve şömine başı sohbetleri</li>
+        </ul>
+      </div>
+      <figure class="tile reveal" style="--pos:58% 60%" data-img="media/camlar-altinda-kahvalti.webp">
+        <figcaption>Yeni yılın ilk<br>kahvaltısı</figcaption>
+      </figure>
+    </div>
+
+    <!-- Day 3 -->
+    <div class="row row-a">
+      <figure class="tile reveal" style="--pos:56% 55%" data-img="media/orman-platformu.webp">
+        <figcaption>Sabah pilatesi ve<br>sanat atölyeleri</figcaption>
+      </figure>
+      <div class="acc-info reveal">
+        <span class="eyebrow">3. Gün · 2 Ocak Cumartesi</span>
+        <h3>Sanat Günü</h3>
+        <ul class="program-list">
+          <li>Sabah pilatesi</li>
+          <li>Sanat atölyesi: soya mumu döküm</li>
+          <li>Sanat atölyesi: kurutulmuş çiçeklerden tablo yapımı</li>
+          <li>Akşam yemeği</li>
+          <li>Oyunlar, müzik ve ateş başı dinletisi</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Day 4 -->
+    <div class="row row-b">
+      <div class="text-block reveal">
+        <span class="eyebrow">4. Gün · 3 Ocak Pazar</span>
+        <h2>Kapanış</h2>
+        <ul class="program-list">
+          <li>Keyifli bir kahvaltı</li>
+          <li>Kampın kapanış çemberi ve serbest zaman</li>
+          <li>Vedalaşma ve dönüş</li>
+        </ul>
+      </div>
+      <figure class="tile reveal" style="--pos:center 45%" data-img="media/kiralik-cadir.webp">
+        <figcaption>Güzel anılarla<br>yeni bir yıl</figcaption>
+      </figure>
+    </div>
 
     <!-- CTA -->
     <section class="cta-band reveal">
@@ -147,7 +155,6 @@
     </section>
 
   </main>
-
   <footer class="footer" id="iletisim">
     <div class="footer-cols">
       <div>

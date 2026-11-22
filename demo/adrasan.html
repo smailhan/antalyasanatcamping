@@ -55,180 +55,145 @@
 
   <main class="grid">
 
-    <!-- Intro + practical info -->
-    <section class="event">
-      <div class="event-head">
-        <div class="event-intro reveal">
-          <span class="eyebrow">Bölge Rehberi</span>
-          <h2>Kampın çevresinde<br>keşfedilecek bir dünya</h2>
-          <p>Antalya'nın batısında, Bey Dağları'nın koruduğu Adrasan; yaklaşık 2 kilometrelik kumsalı, berrak denizi ve kıyıya kadar inen çam ormanlarıyla Likya kıyılarının en sakin köşelerinden biri. Tekneyle ulaşılan ıssız koylar, Likya Yolu'nun patikaları, antik kentler ve sönmeyen alevleriyle Yanartaş; hepsi birkaç saatlik mesafede.</p>
-          <ul class="event-tags" aria-label="Bölgenin öne çıkanları">
-            <li>Koylar</li><li>Tekne Turu</li><li>Likya Yolu</li><li>Antik Kentler</li>
-          </ul>
-        </div>
+    <!-- Intro -->
+    <div class="row row-b">
+      <div class="text-block reveal">
+        <span class="eyebrow">Bölge Rehberi</span>
+        <h2>Kampın çevresinde keşfedilecek bir dünya</h2>
+        <p>Antalya'nın batısında, Bey Dağları'nın koruduğu Adrasan; yaklaşık 2 kilometrelik kumsalı, berrak denizi ve kıyıya kadar inen çam ormanlarıyla Likya kıyılarının en sakin köşelerinden biri. Tekneyle ulaşılan ıssız koylar, Likya Yolu'nun patikaları, antik kentler ve sönmeyen alevleriyle Yanartaş; hepsi birkaç saatlik mesafede.</p>
+        <a href="#gezilecek" class="btn">Gezilecek Yerler</a>
+      </div>
+      <figure class="tile reveal" data-img="media/hero-korsan-koyu.webp">
+        <figcaption>Korsan Koyu</figcaption>
+      </figure>
+    </div>
 
-        <aside class="event-card reveal" aria-label="Pratik bilgiler">
-          <dl class="event-meta">
-            <div><dt>Antalya'ya</dt><dd>~90 km · yaklaşık 1,5 saat</dd></div>
-            <div><dt>Ulaşım</dt><dd>D400 üzerinden özel araçla ya da Antalya Otogarı'ndan Adrasan minibüsleriyle</dd></div>
-            <div><dt>En güzel dönem</dt><dd>Mayıs – Haziran ve Eylül – Ekim</dd></div>
-            <div><dt>İpucu</dt><dd>Tekne turları ve küçük işletmeler için yanınızda nakit bulundurun</dd></div>
-          </dl>
-        </aside>
+    <!-- Practical info -->
+    <section class="info-strip reveal" aria-label="Pratik bilgiler">
+      <div>
+        <span class="eyebrow">Antalya'ya</span>
+        <p>Yaklaşık 90 km, özel araçla 1,5 saat</p>
+      </div>
+      <div>
+        <span class="eyebrow">Ulaşım</span>
+        <p>D400 üzerinden ya da Antalya Otogarı'ndan Adrasan minibüsleriyle</p>
+      </div>
+      <div>
+        <span class="eyebrow">En güzel dönem</span>
+        <p>Mayıs – Haziran ve Eylül – Ekim</p>
+      </div>
+      <div>
+        <span class="eyebrow">İpucu</span>
+        <p>Tekne turları ve küçük işletmeler için yanınızda nakit bulundurun</p>
       </div>
     </section>
 
-    <!-- Featured places -->
-    <section class="places" id="gezilecek" aria-labelledby="one-cikanlar">
-      <header class="places-head reveal">
-        <span class="eyebrow">Öne Çıkanlar</span>
-        <h2 id="one-cikanlar">Mutlaka görülmesi gerekenler</h2>
-      </header>
+    <!-- Featured: Suluada -->
+    <div class="row row-a" id="gezilecek">
+      <figure class="tile reveal" data-img="media/adrasan/suluada.webp">
+        <figcaption>Tekneyle yaklaşık<br>45 dakika</figcaption>
+      </figure>
+      <div class="acc-info reveal">
+        <span class="eyebrow">Ada · Tekne turu</span>
+        <h3>Suluada</h3>
+        <p>Beyaz kumu ve turkuaz suyuyla "Türkiye'nin Maldivleri" olarak anılan, yerleşim olmayan ıssız bir ada. Tatlı su kaynakları, kaya kemerleri ve deniz mağaralarıyla Adrasan'dan kalkan tekne turlarının en sevilen durağı. Yaz aylarında tekne turlarına birkaç gün önceden yer ayırtmanızı öneririz.</p>
+      </div>
+    </div>
 
+    <!-- Featured: Gelidonya -->
+    <div class="row row-b">
+      <div class="text-block reveal">
+        <span class="eyebrow">Yürüyüş · Likya Yolu</span>
+        <h2>Gelidonya Feneri</h2>
+        <p>Deniz seviyesinden 227 metre yükseklikte, 1936'dan beri yanan ve Türkiye'nin en yüksekteki fenerlerinden biri. Karaöz tarafından çam ormanının içinden tırmanan yaklaşık 45 dakikalık patikanın sonunda Beş Adalar manzarası ve unutulmaz bir gün batımı sizi bekliyor.</p>
+      </div>
+      <figure class="tile reveal" data-img="media/adrasan/gelidonya-feneri.webp">
+        <figcaption>Beş Adalar'a karşı<br>gün batımı</figcaption>
+      </figure>
+    </div>
+
+    <!-- Featured: Olimpos -->
+    <div class="row row-a">
+      <figure class="tile reveal" data-img="media/adrasan/olimpos-antik-kenti.webp">
+        <figcaption>Likya'dan kalan<br>izler</figcaption>
+      </figure>
+      <div class="acc-info reveal">
+        <span class="eyebrow">Tarih</span>
+        <h3>Olimpos Antik Kenti</h3>
+        <p>Çam ormanlı bir vadide, derenin iki yakasına yayılmış Likya liman kenti. Hamamlar, tiyatro, kaya mezarları ve lahitler arasında yürürken kendinizi doğrudan antik kentin plajında buluyorsunuz; tarih ve deniz aynı gün içinde.</p>
+      </div>
+    </div>
+
+    <!-- Featured: Yanartaş -->
+    <div class="row row-b">
+      <div class="text-block reveal">
+        <span class="eyebrow">Akşam önerisi</span>
+        <h2>Yanartaş (Chimaera)</h2>
+        <p>Kayaların arasından sızan doğal gazla binlerce yıldır sönmeden yanan alevler. Mitolojideki Khimaira efsanesiyle anılan bu yere yaklaşık yarım saatlik taşlı bir patikayla çıkılıyor; en etkileyici hâlini akşam karanlığında görürsünüz.</p>
+      </div>
+      <figure class="tile reveal" style="--pos:center 60%" data-img="media/adrasan/yanartas.webp">
+        <figcaption>Sönmeyen<br>alevler</figcaption>
+      </figure>
+    </div>
+
+    <!-- Beaches -->
+    <section class="places" aria-labelledby="plajlar">
+      <header class="places-head reveal">
+        <span class="eyebrow">Plajlar ve Sahiller</span>
+        <h2 id="plajlar">Denize girmek için</h2>
+      </header>
       <div class="place-grid">
         <article class="place reveal">
           <div class="place-img" data-img="media/adrasan/adrasan-plaji.webp"></div>
           <div class="place-body">
-            <span class="place-tag">Plaj</span>
             <h3>Adrasan Plajı</h3>
-            <p>Dağlar ve çam ormanlarıyla rüzgârdan korunan, yaklaşık 2 km'lik hilal biçimli kumsal. Kuzey ucu sığ ve kumlu olduğu için çocuklu aileler için ideal; çevre koylara giden tekneler de buradan kalkıyor.</p>
+            <p>Dağlar ve çam ormanlarıyla rüzgârdan korunan, yaklaşık 2 km'lik hilal biçimli kumsal. Kuzey ucu sığ ve kumlu; çocuklu aileler için ideal.</p>
           </div>
         </article>
-
-        <article class="place reveal">
-          <div class="place-img" data-img="media/adrasan/suluada.webp"></div>
-          <div class="place-body">
-            <span class="place-tag">Tekneyle ~45 dk</span>
-            <h3>Suluada</h3>
-            <p>Beyaz kumu ve turkuaz suyuyla "Türkiye'nin Maldivleri" olarak anılan ıssız ada. Tatlı su kaynakları, kaya kemerleri ve mağaralarıyla tekne turlarının en sevilen durağı. Yaz aylarında turlara birkaç gün önceden yer ayırtın.</p>
-          </div>
-        </article>
-
-        <article class="place reveal">
-          <div class="place-img" data-img="media/adrasan/gelidonya-feneri.webp"></div>
-          <div class="place-body">
-            <span class="place-tag">Yürüyüş ~45 dk</span>
-            <h3>Gelidonya Feneri</h3>
-            <p>Deniz seviyesinden 227 metre yükseklikte, 1936'dan beri yanan, Türkiye'nin en yüksekteki fenerlerinden biri. Çam ormanından tırmanan patikanın sonunda Beş Adalar manzarası ve unutulmaz bir gün batımı sizi bekliyor.</p>
-          </div>
-        </article>
-
-        <article class="place reveal">
-          <div class="place-img" data-img="media/adrasan/olimpos-antik-kenti.webp"></div>
-          <div class="place-body">
-            <span class="place-tag">Tarih</span>
-            <h3>Olimpos Antik Kenti</h3>
-            <p>Çam ormanlı bir vadide, derenin iki yakasına yayılmış Likya liman kenti. Hamamlar, tiyatro, kaya mezarları ve lahitler arasında yürürken kendinizi doğrudan antik kentin plajında buluyorsunuz.</p>
-          </div>
-        </article>
-
-        <article class="place reveal">
-          <div class="place-img" data-img="media/adrasan/yanartas.webp"></div>
-          <div class="place-body">
-            <span class="place-tag">Akşam önerisi</span>
-            <h3>Yanartaş (Chimaera)</h3>
-            <p>Kayaların arasından sızan doğal gazla binlerce yıldır sönmeden yanan alevler. Mitolojideki Khimaira efsanesiyle anılan bu yere yaklaşık yarım saatlik taşlı bir patikayla çıkılıyor; en etkileyici hâli akşam karanlığında.</p>
-          </div>
-        </article>
-
-        <article class="place reveal">
-          <div class="place-img" data-img="media/adrasan/cirali.webp"></div>
-          <div class="place-body">
-            <span class="place-tag">Plaj</span>
-            <h3>Çıralı Plajı</h3>
-            <p>Olimpos'un komşusu, Bey Dağları'nın gölgesinde uzanan geniş ve sakin bir sahil. Caretta caretta deniz kaplumbağalarının önemli yuvalama alanlarından biri; arkasında meyve bahçeleri ve butik pansiyonlar var.</p>
-          </div>
-        </article>
-
         <article class="place reveal">
           <div class="place-img" data-img="media/adrasan/karaoz.webp"></div>
           <div class="place-body">
-            <span class="place-tag">Adrasan'a ~15 km</span>
             <h3>Karaöz</h3>
-            <p>Küçük bir balıkçı köyünün huzurunu taşıyan, çoğu gün dalgasız denizi olan sakin bir sahil. Gelidonya Feneri'ne uzanan yolun başlangıcı; kamp ve doğa tutkunlarının gözde noktalarından.</p>
+            <p>Küçük bir balıkçı köyünün huzurunu taşıyan, çoğu gün dalgasız denizi olan sakin bir sahil; Gelidonya Feneri yolunun başlangıcı.</p>
           </div>
         </article>
-
         <article class="place reveal">
           <div class="place-img" data-img="media/adrasan/olimpos-plaji.webp"></div>
           <div class="place-body">
-            <span class="place-tag">Plaj</span>
             <h3>Olimpos Plajı</h3>
-            <p>Antik kentin kalıntıları arasından ulaşılan, korunan ince çakıllı bir plaj. Dağ kaynaklarıyla beslenen serin ve berrak suyu, yaz sıcağında serinlemek için birebir.</p>
+            <p>Antik kentin kalıntıları arasından ulaşılan, ince çakıllı korunan plaj. Dağ kaynaklarıyla beslenen serin ve berrak bir deniz.</p>
+          </div>
+        </article>
+        <article class="place reveal">
+          <div class="place-img" data-img="media/adrasan/cirali.webp"></div>
+          <div class="place-body">
+            <h3>Çıralı Plajı</h3>
+            <p>Bey Dağları'nın gölgesinde uzanan geniş ve sakin sahil; Caretta caretta deniz kaplumbağalarının önemli yuvalama alanlarından biri.</p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- More places (compact) -->
-    <section class="event more-places" aria-labelledby="daha-fazlasi">
+    <!-- More places: two-column list -->
+    <section class="event more-list" aria-labelledby="daha-fazlasi">
       <header class="places-head reveal">
         <span class="eyebrow">Daha Fazlası</span>
         <h2 id="daha-fazlasi">Koylar, mağaralar ve patikalar</h2>
       </header>
-
-      <div class="mini-grid">
-        <article class="mini reveal">
-          <h3>Adrasan Kalesi</h3>
-          <p>Sahilin kenarındaki kayalık tepede kale kalıntıları. Kısa ama dik bir tırmanışla koyun tamamını gören bir seyir noktası.</p>
-          <span>Yürüyüş · Gün batımı</span>
-        </article>
-        <article class="mini reveal">
-          <h3>Akseki Koyu</h3>
-          <p>Yüksek falezlerin koruduğu, suyu turkuazdan zümrüt yeşiline dönen dar bir koy. Küçük deniz mağaraları şnorkel için ideal.</p>
-          <span>Tekneyle</span>
-        </article>
-        <article class="mini reveal">
-          <h3>Korsan Koyu</h3>
-          <p>İki kayalık burun arasında, rüzgârlı günlerde bile durgun kalan sığ koy. Yakınında Melanippe antik kentinin surları var.</p>
-          <span>Likya Yolu · Şnorkel</span>
-        </article>
-        <article class="mini reveal">
-          <h3>Akvaryum Koyu</h3>
-          <p>Adını berraklığından alan, beyaz kumlu korunaklı koy. Maske takar takmaz renkli balıklarla karşılaşırsınız.</p>
-          <span>Tekneyle · Dalış</span>
-        </article>
-        <article class="mini reveal">
-          <h3>Porto Ceneviz Koyu</h3>
-          <p>Dik yamaçlar arasında doğal bir liman. Karadan ulaşımı yok denecek kadar zor; kıyısındaki doğal çamuruyla bilinir.</p>
-          <span>Tekneyle</span>
-        </article>
-        <article class="mini reveal">
-          <h3>Çift Gözlü Mağara</h3>
-          <p>Yan yana iki büyük girişi olan deniz mağarası. Öğle saatlerinde güneş suya vurduğunda içerisi parlak turkuaza bürünür.</p>
-          <span>Tekneyle · Öğle saatleri</span>
-        </article>
-        <article class="mini reveal">
-          <h3>Balıkçı Koyu</h3>
-          <p>Adrasan sahilinin güney ucunda, çamların denize kadar indiği sakin bir koy. Merkezden yaklaşık 15 dakikalık yürüyüş.</p>
-          <span>Yürüyüş · Gün batımı</span>
-        </article>
-        <article class="mini reveal">
-          <h3>Hacivat Koyu</h3>
-          <p>Girişindeki kaya, gölge oyunundaki Hacivat'ın siluetine benzer. Doğal bir havuzu andıran durgun suyuyla şnorkel cenneti.</p>
-          <span>Tekneyle · Şnorkel</span>
-        </article>
-        <article class="mini reveal">
-          <h3>Papaz Koyu</h3>
-          <p>Adrasan ile Karaöz arasında, çamların gölgelediği küçük iskeleli koy. Piknik alanları ve Likya Yolu yürüyüşçüleri için bir mola noktası.</p>
-          <span>Araçla ~15 dk</span>
-        </article>
-        <article class="mini reveal">
-          <h3>Hurmalık Koyu</h3>
-          <p>Yabani hurma ağaçlarından adını alan, ulaşımı zor olduğu için bakir kalmış bir koy. Likya Yolu üzerinde dinlenme noktası.</p>
-          <span>Likya Yolu · Tekneyle</span>
-        </article>
-        <article class="mini reveal">
-          <h3>Sazak Koyu</h3>
-          <p>Karaöz'den Gelidonya Feneri'ne giderken, geniş kumsalı ve orman içi düzlükleriyle "Balayı Koyu" olarak da bilinen sakin bir koy.</p>
-          <span>Karaöz yakını</span>
-        </article>
-        <article class="mini reveal">
-          <h3>Musa Dağı</h3>
-          <p>Adrasan ile Olimpos arasında yükselen, Likya Yolu'nun etaplarından biri. Zirveden bir yanda Adrasan koyu, diğer yanda Olimpos vadisi görünür.</p>
-          <span>Yürüyüş · Likya Yolu</span>
-        </article>
-      </div>
+      <ul class="place-list reveal">
+        <li><div><h3>Adrasan Kalesi</h3><p>Sahilin kenarındaki kayalık tepede, koyun tamamını gören kale kalıntıları.</p></div><span>Yürüyüş</span></li>
+        <li><div><h3>Akseki Koyu</h3><p>Yüksek falezlerin koruduğu, deniz mağaralarıyla şnorkel için ideal dar koy.</p></div><span>Tekneyle</span></li>
+        <li><div><h3>Korsan Koyu</h3><p>Rüzgârlı günlerde bile durgun kalan sığ koy; yakınında Melanippe surları.</p></div><span>Likya Yolu</span></li>
+        <li><div><h3>Akvaryum Koyu</h3><p>Adını berraklığından alan, beyaz kumlu ve korunaklı bir koy.</p></div><span>Tekneyle</span></li>
+        <li><div><h3>Porto Ceneviz Koyu</h3><p>Dik yamaçlar arasında doğal bir liman; kıyısındaki doğal çamuruyla bilinir.</p></div><span>Tekneyle</span></li>
+        <li><div><h3>Çift Gözlü Mağara</h3><p>Öğle güneşinde içi parlak turkuaza bürünen, iki girişli deniz mağarası.</p></div><span>Tekneyle</span></li>
+        <li><div><h3>Balıkçı Koyu</h3><p>Çamların denize indiği sakin koy; Adrasan merkezinden 15 dakikalık yürüyüş.</p></div><span>Yürüyüş</span></li>
+        <li><div><h3>Hacivat Koyu</h3><p>Girişindeki kayası Hacivat'ın siluetine benzeyen, doğal havuz gibi bir koy.</p></div><span>Tekneyle</span></li>
+        <li><div><h3>Papaz Koyu</h3><p>Adrasan ile Karaöz arasında, piknik alanlı küçük iskeleli koy.</p></div><span>Araçla 15 dk</span></li>
+        <li><div><h3>Hurmalık Koyu</h3><p>Yabani hurma ağaçlarından adını alan, bakir kalmış bir Likya Yolu durağı.</p></div><span>Likya Yolu</span></li>
+        <li><div><h3>Sazak Koyu</h3><p>"Balayı Koyu" olarak da bilinen, geniş kumsallı ve orman içi düzlüklü koy.</p></div><span>Karaöz yakını</span></li>
+        <li><div><h3>Musa Dağı</h3><p>Zirvesinden bir yanda Adrasan, diğer yanda Olimpos vadisi görünen rota.</p></div><span>Yürüyüş</span></li>
+      </ul>
     </section>
 
     <!-- CTA -->
@@ -239,7 +204,6 @@
       </div>
       <a href="index.html#rezervasyon" class="btn">Rezervasyon</a>
     </section>
-
     <!-- Credits -->
     <p class="credits" id="credits">Fotoğraflar Wikimedia Commons'tan alınmıştır — Adrasan Plajı: <a href="https://commons.wikimedia.org/wiki/File:Adrasan_koyu.jpg" target="_blank" rel="noopener">Bilgegezgintr</a> (CC BY-SA 4.0) · Suluada: <a href="https://commons.wikimedia.org/wiki/File:Adrasan_Suluada.jpg" target="_blank" rel="noopener">Erturkercin</a> (CC BY-SA 4.0) · Gelidonya Feneri: <a href="https://commons.wikimedia.org/wiki/File:Gelidonya_lighthouse.jpg" target="_blank" rel="noopener">MyName (Knut Thieme)</a> (CC BY-SA 2.0 de) · Olimpos Antik Kenti: <a href="https://commons.wikimedia.org/wiki/File:Olympos,_Lycia,_Turkey_(9657006636).jpg" target="_blank" rel="noopener">Carole Raddato from FRANKFURT, Germany</a> (CC BY-SA 2.0) · Yanartaş: <a href="https://commons.wikimedia.org/wiki/File:Chimera_Fire_00279_nevit.jpg" target="_blank" rel="noopener">Nevit Dilmen</a> (CC BY-SA 3.0) · Çıralı: <a href="https://commons.wikimedia.org/wiki/File:Cirali_beach_Antalya_province.jpg" target="_blank" rel="noopener">Radosław Botev</a> (CC BY 3.0 pl) · Karaöz: <a href="https://commons.wikimedia.org/wiki/File:KARA%C3%96Z.jpg" target="_blank" rel="noopener">Skaraoz7</a> (CC BY-SA 4.0) · Olimpos Plajı: <a href="https://commons.wikimedia.org/wiki/File:Olympos_Beach_at_May.jpg" target="_blank" rel="noopener">Paddlesteamer</a> (CC BY-SA 4.0).</p>
 

@@ -152,13 +152,16 @@
   const cd = $('#countdown');
   if (cd) {
     const target = new Date(cd.dataset.target).getTime();
-    const set = (u, v) => { $(`[data-unit="${u}"]`, cd).textContent = String(v).padStart(2, '0'); };
+    const set = (u, v) => {
+      const el = $(`[data-unit="${u}"]`, cd);
+      if (el) el.textContent = u === 'd' ? String(v) : String(v).padStart(2, '0');
+    };
     const tick = () => {
       const diff = Math.max(0, target - Date.now());
       set('d', Math.floor(diff / 864e5));
       set('h', Math.floor(diff / 36e5) % 24);
       set('m', Math.floor(diff / 6e4) % 60);
-      if (diff === 0) cd.closest('.event-card').classList.add('started');
+      if (diff === 0) cd.classList.add('started');
     };
     tick();
     setInterval(tick, 30000);
