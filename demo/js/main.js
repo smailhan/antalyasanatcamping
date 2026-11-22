@@ -110,7 +110,8 @@
 
   /* ---------- Booking form (home page only) ---------- */
   if ($('#booking')) {
-  const fmt = d => d.toISOString().slice(0, 10);
+  // local date as YYYY-MM-DD (toISOString would use UTC and show yesterday after midnight)
+  const fmt = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const today = new Date();
   const tomorrow = new Date(Date.now() + 864e5);
   const ci = $('#checkin');
