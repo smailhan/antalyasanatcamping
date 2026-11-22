@@ -148,6 +148,46 @@
     })
     .catch(() => {});
 
+  /* ---------- Contact form (contact page) ---------- */
+  const cf = $('#contactForm');
+  if (cf) {
+    cf.addEventListener('submit', e => {
+      e.preventDefault();
+      let ok = true;
+      $$('[required]', cf).forEach(el => {
+        const bad = el.type === 'checkbox' ? !el.checked : !el.value.trim();
+        (el.closest('.field') || el.closest('.consent')).classList.toggle('invalid', bad);
+        if (bad) ok = false;
+      });
+      const email = $('#cf-email');
+      if (email.value && !email.checkValidity()) { email.closest('.field').classList.add('invalid'); ok = false; }
+      const msg = $('#contactMsg');
+      if (!ok) { msg.style.color = '#a0412f'; msg.textContent = 'Lütfen işaretli alanları doldurun.'; return; }
+      // TODO: connect to a form service or WhatsApp once contact details are final.
+      msg.style.color = '';
+      msg.textContent = `Teşekkürler ${$('#cf-name').value.trim().split(' ')[0]}, mesajınız alındı. En kısa sürede size dönüş yapacağız.`;
+      cf.reset();
+    });
+    $$('input, textarea', cf).forEach(el => el.addEventListener('input', () => {
+      (el.closest('.field') || el.closest('.consent'))?.classList.remove('invalid');
+    }));
+  }
+
+  /* ---------- Google rating block (contact page) ---------- */
+  const rb = $('#google-rating');
+  if (rb) {
+    const rating = parseFloat(rb.dataset.rating);
+    const count = parseInt(rb.dataset.count, 10);
+    if (rating > 0) {
+      $('.rating-score', rb).hidden = false;
+      $('.rating-value', rb).textContent = rating.toFixed(1).replace('.', ',');
+      $('.stars-fill', rb).style.width = `${(rating / 5) * 100}%`;
+      $('.rating-count span', rb).textContent = count > 0 ? count : '';
+      $('.rating-invite', rb).textContent = 'Misafirlerimiz bizi anlatıyor';
+      rb.classList.add('has-score');
+    }
+  }
+
   /* ---------- New Year countdown ---------- */
   const cd = $('#countdown');
   if (cd) {
