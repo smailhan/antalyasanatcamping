@@ -805,7 +805,8 @@ p { margin: 0; }
   }
   .nav a { font-size: 20px; }
   .nav.open { opacity: 1; visibility: visible; }
-  .header.menu-open { color: #fff; background: transparent; box-shadow: none; }
+  /* backdrop-filter would make the fixed full-screen menu relative to the header bar */
+  .header.menu-open { color: #fff; background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
 
   .row-a, .row-b { grid-template-columns: 1fr; }
   .row-b .text-block { order: 0; }
