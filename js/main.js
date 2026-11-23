@@ -3,6 +3,10 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
+  // UI language follows <html lang>: Turkish pages vs English pages under /en/
+  const EN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+  const T = (tr, en) => (EN ? en : tr);
+
   /* Local background images live in data-img and are resolved against the page
      (a relative url() inside --img would resolve against css/style.css). */
   $$('[data-img]').forEach(el => {
@@ -22,7 +26,7 @@
 
   slides.forEach((_, i) => {
     const b = document.createElement('button');
-    b.setAttribute('aria-label', `Slayt ${i + 1}`);
+    b.setAttribute('aria-label', T(`Slayt ${i + 1}`, `Slide ${i + 1}`));
     b.style.setProperty('--dur', durationOf(i) + 'ms');
     b.addEventListener('click', () => go(i));
     dotsWrap.appendChild(b);
@@ -128,7 +132,8 @@
     e.preventDefault();
     const nights = Math.round((new Date(co.value) - new Date(ci.value)) / 864e5);
     $('#formMsg').textContent =
-      `${nights} gece · ${$('#guests').value} · ${$('#acc').value} için talebiniz alındı. En kısa sürede dönüş yapacağız.`;
+      T(`${nights} gece · ${$('#guests').value} · ${$('#acc').value} için talebiniz alındı. En kısa sürede dönüş yapacağız.`,
+        `Your request for ${nights} night${nights === 1 ? '' : 's'} · ${$('#guests').value} · ${$('#acc').value} has been received. We will get back to you shortly.`);
   });
   }
 
@@ -136,7 +141,7 @@
     e.preventDefault();
     const input = $('input', e.target);
     input.value = '';
-    input.placeholder = 'Teşekkürler! Kaydınız alındı.';
+    input.placeholder = T('Teşekkürler! Kaydınız alındı.', 'Thank you! You are subscribed.');
   });
 
   /* ---------- Live temperature (Adrasan) ---------- */
@@ -162,21 +167,23 @@
       const email = $('#cf-email');
       if (email.value && !email.checkValidity()) { email.closest('.field').classList.add('invalid'); ok = false; }
       const msg = $('#contactMsg');
-      if (!ok) { msg.style.color = '#a0412f'; msg.textContent = 'Lütfen işaretli alanları doldurun.'; return; }
+      if (!ok) { msg.style.color = '#a0412f'; msg.textContent = T('Lütfen işaretli alanları doldurun.', 'Please fill in the highlighted fields.'); return; }
       // Send the form as a prefilled WhatsApp message to the campsite.
       const lines = [
-        `Merhaba, web sitesinden yazıyorum.`,
-        `Konu: ${$('#cf-topic').value}`,
-        `Ad Soyad: ${$('#cf-name').value.trim()}`,
-        `Telefon: ${$('#cf-phone').value.trim()}`,
-        email.value ? `E-posta: ${email.value.trim()}` : '',
+        T('Merhaba, web sitesinden yazıyorum.', 'Hello, I am writing from your website.'),
+        `${T('Konu', 'Subject')}: ${$('#cf-topic').value}`,
+        `${T('Ad Soyad', 'Name')}: ${$('#cf-name').value.trim()}`,
+        `${T('Telefon', 'Phone')}: ${$('#cf-phone').value.trim()}`,
+        email.value ? `${T('E-posta', 'Email')}: ${email.value.trim()}` : '',
         '',
         $('#cf-message').value.trim(),
       ].filter((l, i, a) => l !== '' || a[i - 1] !== '');
       window.open(`https://wa.me/${cf.dataset.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
       document.dispatchEvent(new CustomEvent('site:lead', { detail: { form: 'iletisim_formu' } }));
       msg.style.color = '';
-      msg.textContent = `Teşekkürler ${$('#cf-name').value.trim().split(' ')[0]}! Mesajınız WhatsApp'ta hazırlandı; göndermek için WhatsApp'ta "Gönder"e dokunun.`;
+      const first = $('#cf-name').value.trim().split(' ')[0];
+      msg.textContent = T(`Teşekkürler ${first}! Mesajınız WhatsApp'ta hazırlandı; göndermek için WhatsApp'ta "Gönder"e dokunun.`,
+        `Thank you ${first}! Your message is ready in WhatsApp; tap "Send" in WhatsApp to deliver it.`);
       cf.reset();
     });
     $$('input, textarea', cf).forEach(el => el.addEventListener('input', () => {
@@ -194,7 +201,7 @@
       $('.rating-value', rb).textContent = rating.toFixed(1).replace('.', ',');
       $('.stars-fill', rb).style.width = `${(rating / 5) * 100}%`;
       $('.rating-count span', rb).textContent = count > 0 ? count : '';
-      $('.rating-invite', rb).textContent = 'Misafirlerimiz bizi anlatıyor';
+      $('.rating-invite', rb).textContent = T('Misafirlerimiz bizi anlatıyor', 'What our guests say');
       rb.classList.add('has-score');
     }
   }
@@ -237,12 +244,12 @@
     const bar = document.createElement('div');
     bar.className = 'cookie-banner';
     bar.setAttribute('role', 'dialog');
-    bar.setAttribute('aria-label', 'Çerez tercihleri');
+    bar.setAttribute('aria-label', T('Çerez tercihleri', 'Cookie preferences'));
     bar.innerHTML = `
-      <p>Sitemizi nasıl kullandığınızı anlamak ve deneyiminizi iyileştirmek için ziyaret istatistiği çerezleri kullanmak istiyoruz. Onayınız olmadan bu çerezler çalışmaz.</p>
+      <p>${T('Sitemizi nasıl kullandığınızı anlamak ve deneyiminizi iyileştirmek için ziyaret istatistiği çerezleri kullanmak istiyoruz. Onayınız olmadan bu çerezler çalışmaz.', 'We would like to use analytics cookies to understand how our site is used and to improve your experience. These cookies only run with your consent.')}</p>
       <div class="cookie-actions">
-        <button type="button" class="btn btn-ghost" data-consent="denied">Reddet</button>
-        <button type="button" class="btn" data-consent="granted">Kabul Et</button>
+        <button type="button" class="btn btn-ghost" data-consent="denied">${T('Reddet', 'Decline')}</button>
+        <button type="button" class="btn" data-consent="granted">${T('Kabul Et', 'Accept')}</button>
       </div>`;
     document.body.appendChild(bar);
     requestAnimationFrame(() => bar.classList.add('show'));
@@ -265,7 +272,7 @@
     if (legal) {
       const a = document.createElement('a');
       a.href = '#';
-      a.textContent = 'Çerez Tercihleri';
+      a.textContent = T('Çerez Tercihleri', 'Cookie Preferences');
       a.addEventListener('click', e => { e.preventDefault(); showBanner(); });
       legal.append(' | ', a);
     }
