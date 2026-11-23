@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://antalyasanatcamping.vercel.app/sitemap.xml
+Sitemap: https://www.antalyasanatcamping.com/sitemap.xml

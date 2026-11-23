@@ -218,4 +218,63 @@
   }
 
   $('#year').textContent = new Date().getFullYear();
+
+  /* ---------- Google Analytics with cookie consent (KVKK) ----------
+     Paste the GA4 Measurement ID (G-XXXXXXXXXX) below. Analytics loads only
+     after the visitor accepts; while GA_ID is empty, no banner is shown. */
+  const GA_ID = '';
+  const CONSENT_KEY = 'cookie-consent';
+  const readConsent = () => { try { return localStorage.getItem(CONSENT_KEY); } catch { return null; } };
+  const saveConsent = v => { try { localStorage.setItem(CONSENT_KEY, v); } catch { /* private mode */ } };
+
+  function loadAnalytics() {
+    if (!GA_ID || window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID, { anonymize_ip: true });
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+    document.head.appendChild(s);
+  }
+
+  function showBanner() {
+    if ($('.cookie-banner')) return;
+    const bar = document.createElement('div');
+    bar.className = 'cookie-banner';
+    bar.setAttribute('role', 'dialog');
+    bar.setAttribute('aria-label', 'Çerez tercihleri');
+    bar.innerHTML = `
+      <p>Sitemizi nasıl kullandığınızı anlamak ve deneyiminizi iyileştirmek için ziyaret istatistiği çerezleri kullanmak istiyoruz. Onayınız olmadan bu çerezler çalışmaz.</p>
+      <div class="cookie-actions">
+        <button type="button" class="btn btn-ghost" data-consent="denied">Reddet</button>
+        <button type="button" class="btn" data-consent="granted">Kabul Et</button>
+      </div>`;
+    document.body.appendChild(bar);
+    requestAnimationFrame(() => bar.classList.add('show'));
+    bar.addEventListener('click', e => {
+      const v = e.target.dataset.consent;
+      if (!v) return;
+      saveConsent(v);
+      if (v === 'granted') loadAnalytics();
+      bar.classList.remove('show');
+      setTimeout(() => bar.remove(), 400);
+    });
+  }
+
+  if (GA_ID) {
+    const consent = readConsent();
+    if (consent === 'granted') loadAnalytics();
+    else if (consent !== 'denied') showBanner();
+    // "Çerez Tercihleri" link in the footer lets visitors change their choice
+    const legal = $('.footer-bottom span');
+    if (legal) {
+      const a = document.createElement('a');
+      a.href = '#';
+      a.textContent = 'Çerez Tercihleri';
+      a.addEventListener('click', e => { e.preventDefault(); showBanner(); });
+      legal.append(' | ', a);
+    }
+  }
 })();
