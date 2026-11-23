@@ -174,6 +174,7 @@
         $('#cf-message').value.trim(),
       ].filter((l, i, a) => l !== '' || a[i - 1] !== '');
       window.open(`https://wa.me/${cf.dataset.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+      document.dispatchEvent(new CustomEvent('site:lead', { detail: { form: 'iletisim_formu' } }));
       msg.style.color = '';
       msg.textContent = `Teşekkürler ${$('#cf-name').value.trim().split(' ')[0]}! Mesajınız WhatsApp'ta hazırlandı; göndermek için WhatsApp'ta "Gönder"e dokunun.`;
       cf.reset();
@@ -219,24 +220,16 @@
 
   $('#year').textContent = new Date().getFullYear();
 
-  /* ---------- Google Analytics with cookie consent (KVKK) ----------
-     Paste the GA4 Measurement ID (G-XXXXXXXXXX) below. Analytics loads only
-     after the visitor accepts; while GA_ID is empty, no banner is shown. */
-  const GA_ID = '';
+  /* ---------- Cookie consent (KVKK) for Google Analytics ----------
+     The GA4 tag sits in every page's <head> with Consent Mode defaults set to
+     "denied". This banner records the visitor's choice and updates consent. */
   const CONSENT_KEY = 'cookie-consent';
   const readConsent = () => { try { return localStorage.getItem(CONSENT_KEY); } catch { return null; } };
   const saveConsent = v => { try { localStorage.setItem(CONSENT_KEY, v); } catch { /* private mode */ } };
+  const hasGtag = typeof window.gtag === 'function';
 
-  function loadAnalytics() {
-    if (!GA_ID || window.gtag) return;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', GA_ID, { anonymize_ip: true });
-    const s = document.createElement('script');
-    s.async = true;
-    s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-    document.head.appendChild(s);
+  function setAnalyticsConsent(v) {
+    if (typeof window.gtag === 'function') window.gtag('consent', 'update', { analytics_storage: v });
   }
 
   function showBanner() {
@@ -257,16 +250,16 @@
       const v = e.target.dataset.consent;
       if (!v) return;
       saveConsent(v);
-      if (v === 'granted') loadAnalytics();
+      setAnalyticsConsent(v);
       bar.classList.remove('show');
       setTimeout(() => bar.remove(), 400);
     });
   }
 
-  if (GA_ID) {
+  if (hasGtag) {
+    // a stored "granted" choice is already applied in the <head> snippet
     const consent = readConsent();
-    if (consent === 'granted') loadAnalytics();
-    else if (consent !== 'denied') showBanner();
+    if (consent !== 'granted' && consent !== 'denied') showBanner();
     // "Çerez Tercihleri" link in the footer lets visitors change their choice
     const legal = $('.footer-bottom span');
     if (legal) {
