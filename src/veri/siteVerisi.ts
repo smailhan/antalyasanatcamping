@@ -261,9 +261,26 @@ export function yilbasiEtkinligi(veri: SiteVerisi, dil: Dil): Etkinlik | null {
  * - 'yakinda' : veri alındı ama Yılbaşı etkinliği yok -> "Yeni yılbaşı programı yakında açıklanacak" (eski programa düşmez).
  * - 'sabit'   : veri alınamadı -> bugünkü sabit içerik (geri düşüş yalnız bu durumda).
  */
-export function yilbasiDurumu(veri: SiteVerisi, dil: Dil): 'etkinlik' | 'yakinda' | 'sabit' {
+/** Bugünkü sabit Yılbaşı programının son günü (yayına alma, 29.11.2026). Bu tarihe kadar uygulamada hiç etkinlik yoksa sabit program gösterilir. */
+export const SABIT_YILBASI_SON_GUN = '2027-01-03';
+
+/** İstanbul saatine göre bugün (YYYY-MM-DD). */
+export function istanbulBugun(simdi: Date = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(simdi);
+}
+
+/**
+ * Yılbaşı sayfasının hâli:
+ * - 'etkinlik': uygulamada (dilinde) Yılbaşı etkinliği var.
+ * - 'sabit': veri alınamadı; ya da uygulamada henüz HİÇ etkinlik yok ve sabit programın tarihi geçmedi
+ *   (yayına alma düzeltmesi: uygulama ayarlanmadan sayfa boş "yakında"ya düşmesin).
+ * - 'yakinda': veri var ama Yılbaşı etkinliği yok (başka etkinlikler var ya da sabit programın tarihi geçti).
+ */
+export function yilbasiDurumu(veri: SiteVerisi, dil: Dil, bugun: string = istanbulBugun()): 'etkinlik' | 'yakinda' | 'sabit' {
   if (yilbasiEtkinligi(veri, dil)) return 'etkinlik';
-  return veri._hata ? 'sabit' : 'yakinda';
+  if (veri._hata) return 'sabit';
+  if (veri.etkinlikler.length === 0 && bugun <= SABIT_YILBASI_SON_GUN) return 'sabit';
+  return 'yakinda';
 }
 
 /** Müsaitlik etiketi (Türkçe; İngilizcesi src/i18n/en-ek.json sözlüğünde). */

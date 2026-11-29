@@ -119,7 +119,10 @@ test('Yılbaşı: veri alındı ama Yılbaşı etkinliği yok -> "yakinda" (eski
   assert.equal(v._hata, undefined);
   assert.equal(yilbasiDurumu(v, 'tr'), 'yakinda');
   assert.equal(yilbasiDurumu(v, 'en'), 'yakinda');
-  assert.equal(yilbasiDurumu(veriyiCozumle({ ...ornek(), etkinlikler: [] }), 'tr'), 'yakinda', 'hiç etkinlik yok');
+  // Yayına alma düzeltmesi: hiç etkinlik yokken sabit programın tarihi geçmediyse sabit içerik, geçtiyse "yakında".
+  assert.equal(yilbasiDurumu(veriyiCozumle({ ...ornek(), etkinlikler: [] }), 'tr', '2026-11-29'), 'sabit', 'hiç etkinlik yok, tarih geçmedi');
+  assert.equal(yilbasiDurumu(veriyiCozumle({ ...ornek(), etkinlikler: [] }), 'tr', '2027-01-03'), 'sabit', 'son gün');
+  assert.equal(yilbasiDurumu(veriyiCozumle({ ...ornek(), etkinlikler: [] }), 'tr', '2027-01-04'), 'yakinda', 'hiç etkinlik yok, tarih geçti');
 });
 
 test('Yılbaşı: Türkçe Yılbaşı var ama en: null -> İngilizcede "yakinda"', () => {
