@@ -1,0 +1,33 @@
+---
+/**
+ * 012-D (012-C'den devredilen a): veri alındı ama Yılbaşı etkinliği yok (ör. 3 Ocak 2027'den sonra).
+ * Eski 2026 programına DÜŞMEZ (bayat içerik); "Yeni yılbaşı programı yakında açıklanacak" yazar ve iletişime yönlendirir.
+ * Stiller satır içi: bu bileşen /yilbasi.html sayfasına bağlı olduğundan ayrı bir CSS dosyası, veri yokken gösterilen
+ * sabit sayfanın <head>'ine de girerdi (012-A/012-C eşitliği bozulmasın).
+ * Veri hiç alınamadığında bu gövde değil, bugünkü sabit içerik (Yilbasi.astro) gösterilir.
+ */
+import { t, adres, onek, type Dil } from '../i18n/ceviri';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const M = {
+  tr: {
+    baslik: 'Yeni yılbaşı programı yakında açıklanacak',
+    metin: 'Bir sonraki yılbaşı sanat kampımızın tarihleri ve programı hazırlanıyor. Bilgi almak ve haber listesine yazılmak için bize ulaşın.',
+  },
+  en: {
+    baslik: 'Our next New Year program will be announced soon',
+    metin: 'The dates and program of our next New Year art camp are being prepared. Contact us for details or to be notified first.',
+  },
+}[dil];
+---
+
+  <!-- ============ PAGE HERO ============ -->
+  <section class="page-hero page-hero--short" style="height:auto;min-height:clamp(380px,56vh,560px);padding-top:130px" data-img={`${onek(dil)}media/yilbasi-kutlama.webp`}>
+    <div class="page-hero-content">
+      <nav class="breadcrumb" aria-label={t(dil, 'Sayfa yolu')}><a href={adres(dil, 'index.html')}>{t(dil, 'Anasayfa')}</a><span>/</span>{t(dil, 'Yılbaşı')}</nav>
+      <h1 style="font-size:clamp(32px,4.6vw,72px)">{M.baslik}</h1>
+      <p>{M.metin}</p>
+      <a href={adres(dil, 'iletisim.html')} class="btn">{t(dil, 'Bize Ulaşın')}</a>
+    </div>
+  </section>
+

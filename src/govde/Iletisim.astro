@@ -1,0 +1,102 @@
+---
+// iletisim.html gövdesi: eski sitenin Türkçe HTML'i birebir (üst menü ve alt bilgi hariç).
+// İngilizce sayfa bunu src/i18n/ceviri.ts govdeyiCevir ile sözlükten türetir.
+---
+
+  <!-- ============ PAGE HERO ============ -->
+  <section class="page-hero page-hero--short" data-img="media/hero-aile.webp">
+    <div class="page-hero-content">
+      <nav class="breadcrumb" aria-label="Sayfa yolu"><a href="index.html">Anasayfa</a><span>/</span>İletişim</nav>
+      <h1>Bize<br>Ulaşın</h1>
+      <p>Sorularınız, rezervasyon talepleriniz ve grup etkinlikleri için buradayız.</p>
+    </div>
+  </section>
+
+  <main class="grid">
+
+    <!-- Contact info + form -->
+    <div class="row contact-row" id="iletisim-formu">
+      <div class="text-block reveal">
+        <span class="eyebrow">İletişim Bilgileri</span>
+        <h2>Ay Işığım Camping</h2>
+        <ul class="program-list contact-list">
+          <li><span>Adres</span>Mavikent, Karaöz Caddesi, 07390 Kumluca / Antalya</li>
+          <li><span>Telefon</span><a href="tel:+905365794398">+90 536 579 43 98</a></li>
+          <li><span>WhatsApp</span><a href="https://wa.me/905365794398" target="_blank" rel="noopener">Mesaj gönderin</a></li>
+          <li><span>E-posta</span><a href="mailto:info@ayisigimcamping.com">info@ayisigimcamping.com</a></li>
+          <li><span>Resepsiyon</span>Her gün 08:00 – 22:00</li>
+        </ul>
+        <a class="map-link map-link--dark" href="https://share.google/JYuN6UrHctorHqvwz" target="_blank" rel="noopener">Yol Tarifi Alın
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h18m-6-6 6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm" data-whatsapp="905365794398" novalidate>
+        <span class="eyebrow">İletişim Formu</span>
+        <h3>Bize yazın</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cf-name">Ad Soyad</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="cf-phone">Telefon</label>
+            <input id="cf-phone" name="phone" type="tel" autocomplete="tel" required>
+          </div>
+          <div class="field">
+            <label for="cf-email">E-posta</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="cf-topic">Konu</label>
+            <select id="cf-topic" name="topic">
+              <option>Genel bilgi</option>
+              <option>Rezervasyon</option>
+              <option>Yılbaşı Programı</option>
+              <option>Grup ve özel etkinlik</option>
+              <option>Diğer</option>
+            </select>
+          </div>
+          <div class="field field--full">
+            <label for="cf-message">Mesajınız</label>
+            <textarea id="cf-message" name="message" rows="4" required></textarea>
+          </div>
+          <label class="consent field--full">
+            <input type="checkbox" name="kvkk" required>
+            <span>Kişisel verilerimin talebime dönüş yapılması amacıyla işlenmesini kabul ediyorum.</span>
+          </label>
+        </div>
+        <button type="submit" class="btn">WhatsApp ile Gönder</button>
+        <p class="form-msg" id="contactMsg" role="status"></p>
+      </form>
+    </div>
+
+    <!-- Map -->
+    <section class="map-band reveal" aria-label="Harita">
+      <iframe title="Ay Işığım Camping konumu" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=Ay%20I%C5%9F%C4%B1%C4%9F%C4%B1m%20Camping%20Kumluca%20Kamp%20Alan%C4%B1&z=14&output=embed"></iframe>
+    </section>
+
+    <!-- Google rating -->
+    <!-- Google rating and review count (as shown on Google Maps, Nov 2026). Update by hand when it changes;
+         leave both empty to show only the "leave a review" invitation. -->
+    <section class="rating-band reveal" id="google-rating" data-rating="4.7" data-count="140"
+      data-reviews-url="https://share.google/JYuN6UrHctorHqvwz">
+      <span class="eyebrow">Misafir Yorumları</span>
+      <div class="rating-score" hidden>
+        <b class="rating-value">–</b>
+        <div>
+          <div class="stars" aria-hidden="true"><span class="stars-fill"></span></div>
+          <p class="rating-count">Google'da <span>0</span> değerlendirme</p>
+        </div>
+      </div>
+      <h2 class="rating-invite">Deneyiminizi Google'da paylaşın</h2>
+      <p class="rating-text">Konaklamanız nasıl geçti? Yorumunuz hem bize hem de bizi yeni keşfedecek misafirlere yol gösteriyor.</p>
+      <div class="rating-actions">
+        <a class="btn" href="https://share.google/JYuN6UrHctorHqvwz" target="_blank" rel="noopener">Google'da Yorum Yazın</a>
+        <a class="btn btn-ghost" href="https://share.google/JYuN6UrHctorHqvwz" target="_blank" rel="noopener">Yorumları Görün</a>
+      </div>
+    </section>
+
+  </main>
+

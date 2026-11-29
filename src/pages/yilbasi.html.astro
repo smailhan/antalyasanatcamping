@@ -1,0 +1,23 @@
+---
+/**
+ * /yilbasi.html (adres korunur). 012-C PY kararı: Yılbaşı etkinliğinin (slug'ı "yilbasi" ile başlayan en yakın
+ * etkinlik) detay sayfasını gösterir; sunucuda üretilir, ISR ~5 dk.
+ * 012-D (012-C devri a): veri alındı ama Yılbaşı etkinliği yoksa "Yeni yılbaşı programı yakında açıklanacak"
+ * (eski programa düşmez). Bugünkü sabit içerik YALNIZ veri alınamadığında gösterilir (geri düşüş).
+ */
+import Site from '../duzen/Site.astro';
+import Govde from '../govde/Yilbasi.astro';
+import YilbasiYakinda from '../govde/YilbasiYakinda.astro';
+import EtkinlikDetay from '../govde/EtkinlikDetay.astro';
+import { siteVerisi, yilbasiEtkinligi, yilbasiDurumu } from '../veri/siteVerisi';
+import { detaySeo, yilbasiYakindaSeo } from '../veri/etkinlikSeo';
+export const prerender = false;
+const veri = await siteVerisi();
+const durum = yilbasiDurumu(veri, 'tr');
+const e = yilbasiEtkinligi(veri, 'tr');
+---
+{durum === 'etkinlik' && e
+  ? <Site dil="tr" sayfa="yilbasi.html" seo={detaySeo(veri, e, 'tr')} cevir={false} dilHedefi={e.en ? undefined : 'en/events'}><EtkinlikDetay dil="tr" veri={veri} e={e} /></Site>
+  : durum === 'yakinda'
+    ? <Site dil="tr" sayfa="yilbasi.html" seo={yilbasiYakindaSeo('tr')} cevir={false}><YilbasiYakinda dil="tr" /></Site>
+    : <Site dil="tr" sayfa="yilbasi.html"><Govde /></Site>}

@@ -1,0 +1,353 @@
+---
+/**
+ * 012-D2: rezervasyon sayfası gövdesi (/rezervasyon.html, /en/booking.html). Onaylı taslak
+ * uygulama/tasarim/rezervasyon-site.html'in 3 adımı; görsel dil sitenin style.css'i.
+ *
+ * Sunucu yalnız iskeleti ve herkese açık veriyi (siteVerisi: tipler, paketler, konaklama dönemleri, müsaitlik düzeyi)
+ * gömer. Fiyat ve kontenjan sunucuda hesaplanır: istemci siteFiyat (canlı özet) ve siteRezervasyon uç noktalarını
+ * çağırır (src/rezervasyon/istemci.ts). Tutar istemciden gönderilmez.
+ */
+import { onek, adres, type Dil } from '../i18n/ceviri';
+import { etkinlikMetni, type SiteVerisi } from '../veri/siteVerisi';
+import { METIN } from '../rezervasyon/metinler';
+import { scriptJson } from '../veri/guvenliJson';
+import { BUYUK_GRUP, SITE_SINIRI } from '../rezervasyon/mantik';
+
+interface Props { dil: Dil; veri: SiteVerisi }
+const { dil, veri } = Astro.props;
+const M = METIN[dil];
+const kok = onek(dil);
+
+// Tip görselleri sözleşmede yok; sitenin kendi fotoğraflarından tip kimliğine göre seçilir (yoksa genel çadır fotoğrafı).
+const TIP_GORSEL: Record<string, string> = { luks: 'media/hero-aile.webp', normal: 'media/kiralik-cadir.webp', kendi: 'media/orman-platformu.webp' };
+const paketler = veri.etkinlikler
+  .filter((e) => dil === 'tr' || e.en !== null)
+  .filter((e) => e.id && e.fiyatlar.length)
+  .map((e) => ({
+    id: e.id, slug: e.slug, ad: etkinlikMetni(e, dil).ad, giris: e.giris, cikis: e.cikis, geceSayisi: e.geceSayisi,
+    fiyatlar: e.fiyatlar, musaitlik: e.musaitlik,
+  }));
+const istemciVerisi = {
+  dil,
+  kok,
+  whatsapp: veri.iletisim.whatsapp || '905365794398',
+  tipler: veri.tipler.map((t) => ({ id: t.id, ad: t.ad[dil], enCokKisi: t.enCokKisi, gorsel: kok + (TIP_GORSEL[t.id] ?? 'media/cadir-sirasi.webp') })),
+  paketler,
+  konaklama: veri.konaklama,
+};
+// Veri yoksa ya da satılacak bir şey yoksa form yerine iletişim yönlendirmesi.
+const acik = !veri._hata && istemciVerisi.tipler.length > 0 && (paketler.length > 0 || veri.konaklama.length > 0);
+// B-1: <, > ve & ortak yardımcıyla kaçırılır; veriden gelen ad vb. </script> ile bloğu kapatamaz.
+const json = scriptJson(istemciVerisi);
+const kvkkAdres = dil === 'en' ? 'privacy.html' : 'kvkk.html';
+---
+
+  <!-- ============ PAGE HERO ============ -->
+  <section class="page-hero page-hero--short rez-hero" data-img={`${kok}media/orman-platformu.webp`}>
+    <div class="page-hero-content">
+      <nav class="breadcrumb" aria-label={M.sayfaYolu}><a href={adres(dil, 'index.html')}>{M.anasayfa}</a><span>/</span>{M.sayfaBaslik}</nav>
+      <h1>{M.sayfaBaslik}</h1>
+      <p>{M.sayfaAlt}</p>
+    </div>
+  </section>
+
+  <main class="grid">
+    <div class="rez" id="rez" data-acik={acik ? '1' : '0'}>
+
+      <ol class="rez-adimlar" aria-label={M.adimlar}>
+        <li data-adim="1" class="on" aria-current="step">{M.adim1}</li>
+        <li data-adim="2">{M.adim2}</li>
+        <li data-adim="3">{M.adim3}</li>
+      </ol>
+
+{!acik && <>
+      <section class="rez-kart rez-kapali" role="status">
+        <h2>{M.kapaliBaslik}</h2>
+        <p>{M.kapaliMetin}</p>
+        <p class="rez-kapali-eylem">
+          <a class="btn" href={`https://wa.me/${istemciVerisi.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-ghost" href={adres(dil, 'iletisim.html')}>{M.bizeUlasin}</a>
+        </p>
+      </section>
+</>}
+{acik && <>
+      <noscript><p class="rez-kart rez-uyari">{M.jsYok}</p></noscript>
+      <script type="application/json" id="rezVeri" set:html={json}></script>
+
+      <form class="rez-cols" id="rezForm" novalidate>
+        <div class="rez-sol">
+
+          <!-- Adım 1 -->
+          <section class="rez-kart" aria-labelledby="rezA1">
+            <h2 id="rezA1">{M.neIstiyorsunuz}</h2>
+            <fieldset class="rez-secim" id="rezTur">
+              <legend class="rez-gizli">{M.tur}</legend>
+              <label class="rez-opt"><input type="radio" name="tur" value="konaklama" disabled={!veri.konaklama.length}><b>{M.konaklama}</b><small>{M.konaklamaAlt}</small></label>
+              <label class="rez-opt"><input type="radio" name="tur" value="paket" disabled={!paketler.length}><b>{M.paket}</b><small>{M.paketAlt}</small></label>
+            </fieldset>
+
+            <p class="rez-bilgi" id="rezOnSecimNot" role="status" hidden></p>
+
+            <div class="rez-satir" data-tur="konaklama">
+              <div class="field">
+                <label for="rezGiris">{M.giris}</label>
+                <input type="date" id="rezGiris" name="giris" aria-describedby="rezTarihHata">
+              </div>
+              <div class="field">
+                <label for="rezCikis">{M.cikis}</label>
+                <input type="date" id="rezCikis" name="cikis" aria-describedby="rezTarihHata">
+              </div>
+              <p class="rez-hata rez-tam" id="rezTarihHata" aria-live="polite"></p>
+            </div>
+
+            <div class="rez-satir" data-tur="paket" hidden>
+              <div class="field rez-tam">
+                <label for="rezPaket">{M.paketSec}</label>
+                <select id="rezPaket" name="paketId" aria-describedby="rezPaketHata"></select>
+              </div>
+              <p class="rez-hata rez-tam" id="rezPaketHata" aria-live="polite"></p>
+            </div>
+
+            <fieldset class="rez-tipler-alan">
+              <legend class="rez-etiket-baslik">{M.cadirTipi}</legend>
+              <div class="rez-tipler" id="rezTipler"></div>
+              <p class="rez-hata" id="rezTipHata" aria-live="polite"></p>
+            </fieldset>
+
+            <div class="rez-satir">
+              <div class="field">
+                <label for="rezYetiskin">{M.yetiskin}</label>
+                <div class="rez-sayac">
+                  <button type="button" data-sayac="rezYetiskin" data-d="-1" aria-label={M.azalt(M.yetiskin)}>−</button>
+                  <input type="number" id="rezYetiskin" name="yetiskin" min="1" max="20" value="2" inputmode="numeric">
+                  <button type="button" data-sayac="rezYetiskin" data-d="1" aria-label={M.artir(M.yetiskin)}>+</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="rezCocuk">{M.cocuk}</label>
+                <div class="rez-sayac">
+                  <button type="button" data-sayac="rezCocuk" data-d="-1" aria-label={M.azalt(M.cocuk)}>−</button>
+                  <input type="number" id="rezCocuk" name="cocuk" min="0" max="20" value="0" inputmode="numeric">
+                  <button type="button" data-sayac="rezCocuk" data-d="1" aria-label={M.artir(M.cocuk)}>+</button>
+                </div>
+              </div>
+            </div>
+            <div class="rez-satir">
+              <div class="field">
+                <label for="rezCadir">{M.cadirSayisi}</label>
+                <div class="rez-sayac">
+                  <button type="button" data-sayac="rezCadir" data-d="-1" aria-label={M.azalt(M.cadirSayisi)}>−</button>
+                  <input type="number" id="rezCadir" name="cadirSayisi" min="1" max={String(SITE_SINIRI.cadir)} value="1" inputmode="numeric" aria-describedby="rezKapasite">
+                  <button type="button" data-sayac="rezCadir" data-d="1" aria-label={M.artir(M.cadirSayisi)}>+</button>
+                </div>
+              </div>
+            </div>
+            <p class="rez-ipucu" id="rezKapasite" aria-live="polite"></p>
+            <p class="rez-bilgi rez-sinir" id="rezSinirNot" role="status" hidden><span>{BUYUK_GRUP[dil]}</span> <a id="rezSinirWa" href={`https://wa.me/${istemciVerisi.whatsapp}?text=${encodeURIComponent(M.buyukGrupMesaj)}`} target="_blank" rel="noopener">WhatsApp</a></p>
+          </section>
+
+          <!-- Adım 2 -->
+          <section class="rez-kart" aria-labelledby="rezA2">
+            <h2 id="rezA2">{M.bilgileriniz}</h2>
+            <div class="rez-satir">
+              <div class="field">
+                <label for="rezAd">{M.ad}</label>
+                <input type="text" id="rezAd" name="ad" autocomplete="name" maxlength="80" required aria-describedby="rezAdHata">
+                <p class="rez-hata" id="rezAdHata" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="rezTelefon">{M.telefon}</label>
+                <input type="tel" id="rezTelefon" name="telefon" autocomplete="tel-national" inputmode="tel" required aria-describedby="rezTelefonIpucu rezTelefonHata">
+                <p class="rez-ipucu" id="rezTelefonIpucu">{M.telefonIpucu}</p>
+                <p class="rez-hata" id="rezTelefonHata" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="rez-satir">
+              <div class="field rez-tam">
+                <label for="rezEposta">{M.eposta}</label>
+                <input type="email" id="rezEposta" name="eposta" autocomplete="email" maxlength="120" aria-describedby="rezEpostaHata">
+                <p class="rez-hata" id="rezEpostaHata" aria-live="polite"></p>
+              </div>
+              <div class="field rez-tam">
+                <label for="rezNot">{M.not}</label>
+                <textarea id="rezNot" name="not" rows="3" maxlength="500"></textarea>
+              </div>
+            </div>
+            <div class="rez-tuzak" aria-hidden="true">
+              <label for="rezWeb">{M.tuzak}</label>
+              <input type="text" id="rezWeb" name="web" tabindex="-1" autocomplete="off" value="">
+            </div>
+            <label class="consent" id="rezKvkkSatir">
+              <input type="checkbox" id="rezKvkk" name="kvkkOnay" required aria-describedby="rezKvkkHata">
+              <span>{M.kvkk1}<a href={kvkkAdres} target="_blank" rel="noopener">{M.kvkkBag}</a>{M.kvkk2}</span>
+            </label>
+            <p class="rez-hata" id="rezKvkkHata" aria-live="polite"></p>
+            <p class="rez-ipucu">{M.kimlikNot}</p>
+          </section>
+        </div>
+
+        <!-- Özet -->
+        <aside class="rez-sag">
+          <section class="rez-kart rez-ozet" aria-labelledby="rezOzetBaslik">
+            <h2 id="rezOzetBaslik">{M.ozet}</h2>
+            <dl id="rezOzetDl"></dl>
+            <div class="rez-dokum" id="rezDokum"></div>
+            <p class="rez-fiyat-durum" id="rezFiyatDurum" aria-live="polite"></p>
+            <div class="rez-toplam"><span>{M.toplam}</span><b id="rezToplam">—</b></div>
+            <div class="rez-kapora"><span id="rezKaporaEtiket">{M.kapora}</span><b id="rezKapora">—</b></div>
+            <p class="rez-ipucu">{M.kalan}</p>
+            <button type="submit" class="btn rez-gonder" id="rezGonder">{M.gonder}</button>
+            <p class="rez-mesaj" id="rezMesaj" role="alert"></p>
+          </section>
+        </aside>
+      </form>
+
+      <!-- Adım 3: sonuç -->
+      <div class="rez-cols" id="rezSonuc" hidden>
+        <div class="rez-sol">
+          <section class="rez-kart rez-sonuc" aria-labelledby="rezSonucBaslik">
+            <h2 id="rezSonucBaslik" tabindex="-1">{M.alindi}</h2>
+            <p class="rez-sonuc-etiket">{M.kodunuz}</p>
+            <div class="rez-kod" id="rezKod"></div>
+            <dl class="rez-iban">
+              <dt>{M.kaporaTutari}</dt><dd id="rezSKapora"></dd>
+              <dt>{M.alici}</dt><dd id="rezSAlici"></dd>
+              <dt>{M.iban}</dt><dd id="rezSIban"></dd>
+              <dt>{M.aciklama}</dt><dd id="rezSAciklama"></dd>
+            </dl>
+            <p class="rez-ipucu">{M.havaleNot}</p>
+            <p class="rez-uyari"><span>{M.sonZaman}: <b id="rezSSon"></b>.</span> {M.duser}</p>
+            <div class="rez-sonuc-eylem">
+              <a class="btn rez-wa" id="rezWa" href="#" target="_blank" rel="noopener">{M.whatsapp}</a>
+              <button type="button" class="btn btn-ghost" id="rezYazdir">{M.yazdir}</button>
+            </div>
+            <p class="rez-ipucu">{M.kaydet}</p>
+          </section>
+        </div>
+        <aside class="rez-sag">
+          <section class="rez-kart rez-ozet" aria-labelledby="rezSOzetBaslik">
+            <h2 id="rezSOzetBaslik">{M.ozet}</h2>
+            <dl id="rezSOzetDl"></dl>
+            <div class="rez-toplam"><span>{M.toplam}</span><b id="rezSToplam"></b></div>
+            <div class="rez-kapora"><span id="rezSKaporaEtiket">{M.kapora}</span><b id="rezSKapora2"></b></div>
+            <p class="rez-ipucu">{M.kalan}</p>
+          </section>
+        </aside>
+      </div>
+</>}
+    </div>
+  </main>
+
+<script>
+  import { baslat } from '../rezervasyon/istemci';
+  baslat();
+</script>
+
+<style is:global>
+  /* 012-D2: rezervasyon sayfası. Sitenin renkleri (style.css :root) ve dili; yerleşim onaylı taslaktan. */
+  .rez-hero { height: clamp(320px, 44vh, 440px); }
+  .rez { background: var(--beige); padding: clamp(24px, 4vw, 48px) clamp(16px, 5vw, 72px) clamp(40px, 5vw, 72px); }
+  .rez-gizli { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; }
+  .rez-adimlar { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .rez-adimlar li { padding: 7px 14px; background: #fff; color: var(--muted); border: 1px solid var(--line); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+  .rez-adimlar li.on { background: var(--green); border-color: var(--green); color: #fff; }
+  .rez-cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+  .rez-cols[hidden] { display: none; }
+  .rez-sol, .rez-sag { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .rez-sag { position: sticky; top: 96px; }
+  .rez-kart { background: #fff; padding: clamp(20px, 2.4vw, 32px); }
+  .rez-kart h2 { font-size: 19px; font-weight: 500; margin-bottom: 18px; }
+  .rez-kart fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .rez-secim { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-bottom: 22px !important; }
+  .rez-opt { position: relative; display: block; border: 1px solid var(--line); padding: 14px 16px; cursor: pointer; transition: border-color .2s, box-shadow .2s; }
+  .rez-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .rez-opt b { display: block; font-weight: 500; margin-bottom: 3px; }
+  .rez-opt small { color: var(--muted); font-size: 13px; }
+  .rez-opt:has(input:checked) { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); background: #f6faf6; }
+  .rez-opt:has(input:disabled) { opacity: .5; cursor: not-allowed; }
+  .rez-opt:has(input:focus-visible), .rez-tip:has(input:focus-visible) { outline: 2px solid var(--green-dark); outline-offset: 2px; }
+  .rez-satir { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 22px; margin-bottom: 22px; }
+  .rez-satir[hidden] { display: none; }
+  .rez-tam { grid-column: 1 / -1; }
+  .rez .field input, .rez .field select, .rez .field textarea { font-size: 15px; }
+  .rez .field textarea { font: inherit; font-size: 15px; font-weight: 400; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 4px 0 10px; outline: none; resize: vertical; min-height: 70px; }
+  .rez .field textarea:focus { border-color: var(--green); }
+  .rez .field input[aria-invalid="true"], .rez .field select[aria-invalid="true"] { border-color: #a0412f; }
+  .rez-etiket-baslik { font-size: 11px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: #444; margin-bottom: 10px; padding: 0; }
+  .rez-tipler { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-bottom: 6px; }
+  .rez-tip { position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); background: #fff; cursor: pointer; transition: border-color .2s, box-shadow .2s; min-width: 0; }
+  .rez-tip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .rez-tip-img { height: 112px; background: #cfd2c9 var(--img) center / cover no-repeat; }
+  .rez-tip-t { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 2px; }
+  .rez-tip-t b { font-weight: 500; }
+  .rez-tip-t small { color: var(--muted); font-size: 12.5px; }
+  .rez-tip:has(input:checked) { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+  .rez-tip.dolu { cursor: not-allowed; }
+  .rez-tip.dolu input { cursor: not-allowed; }
+  .rez-tip.dolu .rez-tip-img { filter: grayscale(1); opacity: .55; }
+  .rez-etiket { align-self: flex-start; margin-top: 6px; font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; }
+  .rez-etiket--musait { color: var(--green-dark); background: #dfe9df; }
+  .rez-etiket--az { color: #6f4910; background: #f6e7cf; }
+  .rez-etiket--dolu, .rez-etiket--yok { color: #7a2e22; background: #f3dcd7; }
+  .rez-sayac { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .rez-sayac button { width: 34px; height: 34px; background: var(--beige); font-size: 18px; line-height: 1; flex-shrink: 0; }
+  .rez-sayac button:hover { background: #e0e1da; }
+  .rez-sayac button:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 1px; }
+  .rez .rez-sayac input { border: 0; padding: 4px 0; text-align: center; appearance: textfield; -moz-appearance: textfield; min-width: 0; }
+  .rez-sayac input::-webkit-outer-spin-button, .rez-sayac input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .rez-ipucu { font-size: 12.5px; line-height: 1.6; color: var(--muted); margin-top: 4px; }
+  .rez-ipucu.uyari, .rez-hata { color: #a0412f; }
+  .rez-hata { font-size: 12.5px; line-height: 1.5; }
+  .rez-hata:empty { display: none; }
+  .rez-bilgi { font-size: 13px; color: #6f4910; background: #f6e7cf; padding: 10px 12px; margin: -8px 0 18px; }
+  .rez-bilgi[hidden] { display: none; }
+  .rez-sinir { margin: 12px 0 0; }
+  .rez-sinir a { color: var(--green-dark); font-weight: 500; text-decoration: underline; }
+  .rez-tuzak { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  .rez .consent { margin-top: 4px; }
+  .rez .consent a { text-decoration: underline; color: var(--ink); }
+  .rez .consent.invalid { color: #a0412f; }
+  .rez-ozet dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 0 0 14px; font-size: 14px; }
+  .rez-ozet dt { color: var(--muted); }
+  .rez-ozet dd { margin: 0; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+  .rez-dokum { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0; margin-bottom: 12px; line-height: 1.7; }
+  .rez-dokum:empty { display: none; }
+  .rez-fiyat-durum { font-size: 13px; color: var(--muted); margin-bottom: 10px; line-height: 1.5; }
+  .rez-fiyat-durum:empty { display: none; }
+  .rez-fiyat-durum.uyari { color: #a0412f; }
+  .rez-toplam { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; }
+  .rez-toplam b { font-size: 24px; font-weight: 500; }
+  .rez-kapora { display: flex; justify-content: space-between; gap: 12px; color: var(--green-dark); background: #dfe9df; padding: 11px 13px; margin-top: 10px; font-size: 14px; }
+  .rez-kapora b { font-weight: 600; white-space: nowrap; }
+  .rez-gonder { display: block; width: 100%; margin-top: 16px; text-align: center; }
+  .rez-gonder[disabled] { opacity: .65; cursor: progress; }
+  .rez-mesaj { font-size: 13.5px; line-height: 1.6; color: #a0412f; margin-top: 12px; }
+  .rez-mesaj:empty { display: none; }
+  .rez-sonuc { border: 2px solid var(--green); }
+  .rez-sonuc h2:focus { outline: none; }
+  .rez-sonuc-etiket { color: var(--muted); margin-bottom: 4px; }
+  .rez-kod { font-size: clamp(28px, 3vw, 36px); font-weight: 600; letter-spacing: 2px; color: var(--green-dark); margin-bottom: 14px; overflow-wrap: anywhere; }
+  .rez-iban { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; background: var(--beige); padding: 16px; margin: 0 0 8px; font-size: 14.5px; line-height: 1.5; }
+  .rez-iban dt { color: var(--muted); }
+  .rez-iban dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+  .rez-uyari { background: #f6e7cf; color: #6f4910; padding: 12px 14px; font-size: 14px; line-height: 1.6; margin: 14px 0; }
+  .rez-sonuc-eylem { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+  .rez-kapali h2 { margin-bottom: 10px; }
+  .rez-kapali p { line-height: 1.7; }
+  .rez-kapali-eylem { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  @media (max-width: 900px) {
+    .rez-cols { grid-template-columns: minmax(0, 1fr); }
+    .rez-sag { position: static; }
+  }
+  @media (max-width: 560px) {
+    .rez-secim, .rez-satir { grid-template-columns: minmax(0, 1fr); }
+    .rez-tipler { grid-template-columns: minmax(0, 1fr); }
+    .rez-sonuc-eylem .btn { flex: 1 1 100%; text-align: center; }
+  }
+  @media print {
+    .header, .footer, .to-top, .page-hero, .cookie-banner, .wa-float, .rez-adimlar, .rez-sonuc-eylem, #rezForm { display: none !important; }
+    .rez { background: #fff; padding: 0; }
+    .rez-cols { grid-template-columns: 1fr; }
+    .rez-sag { position: static; }
+  }
+</style>

@@ -1,0 +1,10 @@
+---
+/** Ana sayfa (EN): bkz. src/pages/index.astro. Yalnız `en` dolu etkinlikler. */
+import Site from '../../duzen/Site.astro';
+import Govde from '../../govde/Anasayfa.astro';
+import EtkinlikOzet from '../../bilesenler/EtkinlikOzet.astro';
+import { siteVerisi, dildekiEtkinlikler } from '../../veri/siteVerisi';
+const veri = await siteVerisi();
+const e = dildekiEtkinlikler(veri, 'en')[0];
+---
+<Site dil="en" sayfa="index.html"><Govde /><Fragment slot="etkinlik">{e && <EtkinlikOzet dil="en" veri={veri} e={e} />}</Fragment></Site>

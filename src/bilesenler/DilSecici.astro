@@ -1,0 +1,17 @@
+---
+/** TR <-> EN bağlantısı (eski build_en.py lang_switch). */
+import { EN_SAYFA, type Dil, type TrSayfa } from '../i18n/ceviri';
+interface Props {
+  dil: Dil;
+  sayfa: TrSayfa;
+  /** 012-C: dil kökünden derin sayfalar için göreli önek. */
+  ek?: string;
+  /** 012-C: hazır hedef (sayfaya göreli); verilirse sayfa eşlemesi yerine bu kullanılır. */
+  hedef?: string;
+}
+const { dil, sayfa, ek = '', hedef } = Astro.props;
+const anasayfa = sayfa === 'index.html';
+---
+{dil === 'tr'
+  ? <a class="lang" href={hedef ?? ek + (anasayfa ? 'en/' : `en/${EN_SAYFA[sayfa]}`)} hreflang="en" lang="en" title="English">EN</a>
+  : <a class="lang" href={hedef ?? ek + (anasayfa ? '../' : `../${sayfa}`)} hreflang="tr" lang="tr" title="Türkçe">TR</a>}

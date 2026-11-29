@@ -1,0 +1,14 @@
+---
+/** /etkinlikler: etkinlik listesi (TR). Sunucuda üretilir, ISR ~5 dk. */
+import Site from '../duzen/Site.astro';
+import EtkinlikListesi from '../govde/EtkinlikListesi.astro';
+import { siteVerisi, dildekiEtkinlikler } from '../veri/siteVerisi';
+import { listeSeo } from '../veri/etkinlikSeo';
+import { egikCizgiYonlendirmesi } from '../veri/etkinlikSayfa';
+export const prerender = false;
+const yon = egikCizgiYonlendirmesi(Astro.url.pathname);
+if (yon) return Astro.redirect(yon, 301);
+const veri = await siteVerisi();
+const ilk = dildekiEtkinlikler(veri, 'tr')[0];
+---
+<Site dil="tr" sayfa="yilbasi.html" seo={listeSeo(veri, 'tr', ilk?.kapak || 'media/yilbasi-kutlama.webp')} cevir={false} dilHedefi="en/events"><EtkinlikListesi dil="tr" veri={veri} /></Site>

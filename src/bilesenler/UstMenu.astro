@@ -1,0 +1,48 @@
+---
+/** Üst menü: logo, gezinme, hava durumu, rezervasyon, dil seçici, mobil menü düğmesi. */
+import { t, adres, onek, rezervasyonAdresi, type Dil, type TrSayfa } from '../i18n/ceviri';
+import DilSecici from './DilSecici.astro';
+interface Props {
+  dil: Dil;
+  sayfa: TrSayfa;
+  /** 012-C: dil kökünden derin sayfalar için göreli önek (ör. /etkinlik/<slug> -> '../'). */
+  ek?: string;
+  /** 012-C: menüdeki "Etkinlikler" (dil köküne göreli). Verilmezse yilbasi sayfası. */
+  etkinlikAdresi?: string;
+  /** 012-C: dil seçicinin hedefi (sayfaya göreli). */
+  dilHedefi?: string;
+  /** 012-D2: menüde etkin sayfa (verilmezse `sayfa`; null: hiçbiri). */
+  menuEtkin?: TrSayfa | null;
+}
+const { dil, sayfa, ek = '', etkinlikAdresi, dilHedefi } = Astro.props;
+const menuEtkin = Astro.props.menuEtkin === undefined ? sayfa : Astro.props.menuEtkin;
+const p = ek + onek(dil);
+const ana = sayfa === 'index.html';
+// Anasayfada bağlantılar sayfa içi çapadır, diğer sayfalarda anasayfaya gider.
+const anaAdres = (hash: string) => (ana ? hash || '#' : ek + adres(dil, 'index.html', hash));
+const etkin = (s: TrSayfa) => (s === menuEtkin ? 'active' : undefined);
+---
+  <header class="header" id="header">
+    <a href={anaAdres('')} class="logo" aria-label={t(dil, 'Ay Işığım Camping – Anasayfa')}>
+      <img src={`${p}media/logo-400.webp`} alt={t(dil, 'Ay Işığım Camping – Antalya Kumluca')} width="400" height="400">
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href={anaAdres('')} class={etkin('index.html')}>{t(dil, 'Anasayfa')}</a>
+      <a href={anaAdres('#konaklama')}>{t(dil, 'Konaklama')}</a>
+      <a href={ek + (etkinlikAdresi ?? adres(dil, 'yilbasi.html'))} class={etkin('yilbasi.html')}>{t(dil, 'Etkinlikler')}</a>
+      <a href={ek + adres(dil, 'adrasan.html')} class={etkin('adrasan.html')}>{t(dil, 'Adrasan')}</a>
+      <a href={ek + adres(dil, 'iletisim.html')} class={etkin('iletisim.html')}>{t(dil, 'İletişim')}</a>
+    </nav>
+
+    <div class="header-right">
+      <span class="weather" title={t(dil, 'Adrasan hava durumu')}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17a4 4 0 1 1 .8-7.9A5.5 5.5 0 0 1 18.5 11 3 3 0 0 1 18 17Z"/></svg>
+        <span id="temp">18°C</span>
+      </span>
+      <a href={ek + rezervasyonAdresi(dil)} class="hr-link">{t(dil, 'Rezervasyon')}</a>
+      <span class="sep"></span>
+      <DilSecici dil={dil} sayfa={sayfa} ek={ek} hedef={dilHedefi} />
+      <button class="burger" id="burger" aria-label={t(dil, 'Menüyü aç')}><span></span><span></span><span></span></button>
+    </div>
+  </header>

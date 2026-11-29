@@ -1,0 +1,69 @@
+---
+/**
+ * 012-C: etkinlik listesi gövdesi (/etkinlikler, /en/events). Kartlar Adrasan rehberindeki .place kartlarından
+ * türetildi. Veri yoksa ya da ulaşılamıyorsa bugünkü Yılbaşı sayfasına giden tek sabit kart gösterilir.
+ */
+import { t, adres, onek, type Dil } from '../i18n/ceviri';
+import { dildekiEtkinlikler, etkinlikMetni, genelMusaitlik, musaitlikEtiketi, type Musaitlik, type SiteVerisi } from '../veri/siteVerisi';
+import { sure, tarihAraligi } from '../veri/etkinlikBicim';
+import { etkinlikAdresi, sayfayaGoreli } from '../veri/etkinlikAdres';
+import RezervasyonBaglantisi from '../bilesenler/RezervasyonBaglantisi.astro';
+
+interface Props { dil: Dil; veri: SiteVerisi }
+const { dil, veri } = Astro.props;
+const kok = onek(dil);
+interface Kart { href: string; gorsel: string; tarih: string; ad: string; ozet: string; sure: string; durum: Musaitlik }
+const etkinlikler = dildekiEtkinlikler(veri, dil);
+const kartlar: Kart[] = etkinlikler.length
+  ? etkinlikler.map((e) => {
+      const m = etkinlikMetni(e, dil);
+      return {
+        href: etkinlikAdresi(veri, e, dil), gorsel: e.kapak || e.gorseller[0] || '', tarih: tarihAraligi(e.giris, e.cikis, dil),
+        ad: m.ad, ozet: m.ozet, sure: sure(e.geceSayisi, dil), durum: genelMusaitlik(e),
+      };
+    })
+  : [{
+      // Geri düşüş: veri yokken bugünkü sabit Yılbaşı sayfası (metinler sözlükten).
+      href: adres(dil, 'yilbasi.html'), gorsel: '/media/yilbasi-kutlama.webp', tarih: tarihAraligi('2026-12-31', '2027-01-03', dil),
+      ad: t(dil, 'Yılbaşı Özel Programı'),
+      ozet: t(dil, 'Yeni yıla doğanın kalbinde, sanatla merhaba deyin. 3 gece 4 gün boyunca sanat atölyeleri, sabah pilatesi, Likya Yolu yürüyüşleri, canlı müzikli gala gecesi ve ateş başı sohbetleri sizi bekliyor.'),
+      sure: sure(3, dil), durum: 'az',
+    }];
+const hero = sayfayaGoreli(kartlar[0].gorsel || '/media/hero-kamp.webp', kok);
+---
+
+  <!-- ============ PAGE HERO ============ -->
+  <section class="page-hero page-hero--short" data-img={hero}>
+    <div class="page-hero-content">
+      <nav class="breadcrumb" aria-label={t(dil, 'Sayfa yolu')}><a href={adres(dil, 'index.html')}>{t(dil, 'Anasayfa')}</a><span>/</span>{t(dil, 'Etkinlikler')}</nav>
+      <h1>{t(dil, 'Etkinlikler')}</h1>
+      <p>{t(dil, 'Sanat kampımızdaki özel programlar, atölyeler ve kutlamalar.')}</p>
+    </div>
+  </section>
+
+  <main class="grid">
+
+    <section class="places" aria-label={t(dil, 'Etkinlikler')}>
+      <div class="place-grid">
+        {kartlar.map((k) => <a class="place etkinlik-kart reveal" href={k.href}>
+          <div class="place-img" data-img={sayfayaGoreli(k.gorsel, kok)}></div>
+          <div class="place-body">
+            <span class="place-tag">{k.tarih}</span>
+            <h3>{k.ad}</h3>
+            <p>{k.ozet}</p>
+            <p class="teaser-meta"><span>{k.sure}</span><span class={k.durum === 'musait' ? undefined : 'hot'}>{t(dil, musaitlikEtiketi(k.durum))}</span></p>
+          </div>
+        </a>)}
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-band reveal">
+      <div>
+        <h2>{t(dil, 'Yerinizi şimdiden ayırtın')}</h2>
+        <p>{t(dil, 'Kontenjanımız sınırlıdır. Detaylı bilgi ve rezervasyon için bizimle iletişime geçin.')}</p>
+      </div>
+      <RezervasyonBaglantisi dil={dil}>{t(dil, 'Bize Ulaşın')}</RezervasyonBaglantisi>
+    </section>
+
+  </main>

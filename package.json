@@ -1,0 +1,45 @@
+{
+  "name": "ayisigim-camping-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 24321 --host 127.0.0.1",
+    "build": "astro build",
+    "preview": "astro preview --port 24321 --host 127.0.0.1",
+    "ceviri-aktar": "python araclar/ceviri-aktar.py",
+    "seo-karsilastir": "node araclar/seo-karsilastir.mjs",
+    "gorsel-karsilastir": "node araclar/gorsel-karsilastir.mjs",
+    "eski-sunucu": "node araclar/statik-sunucu.mjs ../camping-eski-html-site-2026-11-28 24322",
+    "performans": "node araclar/performans.mjs",
+    "yeni-statik-sunucu": "node araclar/statik-sunucu.mjs dist 24321",
+    "test": "node --experimental-strip-types --test \"test/*.test.ts\"",
+    "vercel-yerel": "node araclar/vercel-yerel.mjs 24321",
+    "ornek-veri-sunucu": "node araclar/statik-sunucu.mjs test-veri 24323",
+    "sahte-fonksiyon": "node araclar/sahte-fonksiyon.mjs 24323",
+    "test:akis": "node --test --test-concurrency=1 \"test-akis/*.test.mjs\""
+  },
+  "dependencies": {
+    "@astrojs/vercel": "11.0.22",
+    "astro": "7.3.8"
+  },
+  "devDependencies": {
+    "parse5": "8.1.1",
+    "pixelmatch": "8.0.0",
+    "playwright": "1.65.1",
+    "pngjs": "7.0.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "@vercel/functions": "3.11.3",
+      "@vercel/nft": "1.11.2",
+      "tar": "7.5.23",
+      "cross-spawn": "7.0.6",
+      "brace-expansion": "5.0.13",
+      "path-scurry": "3.0.0",
+      "minimatch": "11.0.8"
+    }
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

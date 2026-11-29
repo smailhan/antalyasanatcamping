@@ -1,0 +1,267 @@
+{
+  "surum": 1,
+  "uretim": "2026-11-29T10:00:00Z",
+  "tipler": [
+    {
+      "id": "luks",
+      "ad": {
+        "tr": "Lüks çadır",
+        "en": "Luxury tent"
+      },
+      "enCokKisi": 4
+    },
+    {
+      "id": "normal",
+      "ad": {
+        "tr": "Normal çadır",
+        "en": "Standard tent"
+      },
+      "enCokKisi": 3
+    },
+    {
+      "id": "kendi",
+      "ad": {
+        "tr": "Kendi çadırınız (alan)",
+        "en": "Your own tent (pitch)"
+      },
+      "enCokKisi": 4
+    }
+  ],
+  "etkinlikler": [
+    {
+      "id": "ornek-yilbasi-2026",
+      "slug": "yilbasi-2026",
+      "giris": "2026-12-31",
+      "cikis": "2027-01-03",
+      "geceSayisi": 3,
+      "tr": {
+        "ad": "Yılbaşı Özel Programı",
+        "ustEtiket": "Sanat · Doğa · Müzik · Eğlence",
+        "girisBaslik": "Yeni yıla doğanın kalbinde merhaba deyin",
+        "ozet": "Yeni yıla doğanın kalbinde, sanatla merhaba deyin. 3 gece 4 gün boyunca sanat atölyeleri, sabah pilatesi, Likya Yolu yürüyüşleri, canlı müzikli gala gecesi ve ateş başı sohbetleri sizi bekliyor.",
+        "aciklama": "Çam ormanının içindeki çadırlarımızda, sanatla, müzikle ve güzel insanlarla dolu dört gün. Atölyelerde kendi eserinizi yaratın, sabahları pilatesle güne başlayın, Likya Yolu'nda yürüyün; gala gecesinde yeni yılı ateş başında, yıldızların altında karşılayın.",
+        "program": [
+          {
+            "baslik": "Varış ve Yılbaşı Gala Gecesi",
+            "altBaslik": "1. Gün · 31 Aralık Perşembe",
+            "maddeler": [
+              "Kampa geliş ve çadırlara yerleşme",
+              "Tanışma ve kamp oryantasyonu",
+              "Yılbaşı Gala Gecesi: özel menü, canlı müzik, eğlence ve geri sayım"
+            ],
+            "gorsel": "/media/hero-gece.webp",
+            "gorselAlt": "Gala gecesi ve\ngeri sayım"
+          },
+          {
+            "baslik": "Yeni Yılın İlk Sabahı",
+            "altBaslik": "2. Gün · 1 Ocak Cuma · Resmî tatil",
+            "maddeler": [
+              "Çamların altında serpme kahvaltı",
+              "Sabah pilatesi",
+              "Sanat atölyesi: deri cüzdan ve çanta dikimi",
+              "Doğa yürüyüşü ve Likya Yolu keşfi",
+              "Akşam yemeği ve şömine başı sohbetleri"
+            ],
+            "gorsel": "/media/camlar-altinda-kahvalti.webp",
+            "gorselAlt": "Yeni yılın ilk\nkahvaltısı"
+          },
+          {
+            "baslik": "Sanat Günü",
+            "altBaslik": "3. Gün · 2 Ocak Cumartesi",
+            "maddeler": [
+              "Sabah pilatesi",
+              "Sanat atölyesi: soya mumu döküm",
+              "Sanat atölyesi: kurutulmuş çiçeklerden tablo yapımı",
+              "Akşam yemeği",
+              "Oyunlar, müzik ve ateş başı dinletisi"
+            ],
+            "gorsel": "/media/orman-platformu.webp",
+            "gorselAlt": "Sabah pilatesi ve\nsanat atölyeleri"
+          },
+          {
+            "baslik": "Kapanış",
+            "altBaslik": "4. Gün · 3 Ocak Pazar",
+            "maddeler": [
+              "Keyifli bir kahvaltı",
+              "Kampın kapanış çemberi ve serbest zaman",
+              "Vedalaşma ve dönüş"
+            ],
+            "gorsel": "/media/kiralik-cadir.webp",
+            "gorselAlt": "Güzel anılarla\nyeni bir yıl"
+          }
+        ]
+      },
+      "en": {
+        "ad": "New Year's Special Program",
+        "ustEtiket": "Art · Nature · Music · Fun",
+        "girisBaslik": "Welcome the New Year in the heart of nature",
+        "ozet": "Welcome the New Year with art in the heart of nature. For 3 nights and 4 days, enjoy art workshops, morning Pilates, Lycian Way hikes, a gala night with live music and fireside conversations.",
+        "aciklama": "Four days full of art, music and good company in our tents in the pine forest. Create your own piece in the workshops, start your mornings with Pilates, hike the Lycian Way, and welcome the New Year by the fire under the stars at the gala night.",
+        "program": [
+          {
+            "baslik": "Arrival and New Year's Gala Night",
+            "altBaslik": "Day 1 · Thursday, 31 December",
+            "maddeler": [
+              "Arrival at the camp and settling into the tents",
+              "Meet & greet and camp orientation",
+              "New Year's Gala Night: special menu, live music, entertainment and the countdown"
+            ],
+            "gorsel": "/media/hero-gece.webp",
+            "gorselAlt": "Gala night and\ncountdown"
+          },
+          {
+            "baslik": "The First Morning of the Year",
+            "altBaslik": "Day 2 · Friday, 1 January · Public holiday",
+            "maddeler": [
+              "Traditional Turkish breakfast spread under the pines",
+              "Morning Pilates",
+              "Art workshop: leather wallet and bag making",
+              "Nature walk and Lycian Way discovery",
+              "Dinner and fireside conversations"
+            ],
+            "gorsel": "/media/camlar-altinda-kahvalti.webp",
+            "gorselAlt": "The first breakfast\nof the year"
+          },
+          {
+            "baslik": "Art Day",
+            "altBaslik": "Day 3 · Saturday, 2 January",
+            "maddeler": [
+              "Morning Pilates",
+              "Art workshop: soy candle making",
+              "Art workshop: pressed flower artwork",
+              "Dinner",
+              "Games, music and a fireside concert"
+            ],
+            "gorsel": "/media/orman-platformu.webp",
+            "gorselAlt": "Morning Pilates and\nart workshops"
+          },
+          {
+            "baslik": "Farewell",
+            "altBaslik": "Day 4 · Sunday, 3 January",
+            "maddeler": [
+              "A leisurely breakfast",
+              "Closing circle and free time",
+              "Goodbyes and departure"
+            ],
+            "gorsel": "/media/kiralik-cadir.webp",
+            "gorselAlt": "A new year\nfull of good memories"
+          }
+        ]
+      },
+      "kapak": "/media/yilbasi-kutlama.webp",
+      "gorseller": [
+        "/media/hero-aile.webp",
+        "/media/hero-kamp.webp",
+        "/media/hero-gece.webp"
+      ],
+      "fiyatlar": [
+        {
+          "tipId": "luks",
+          "kisiBasiKurus": 950000
+        },
+        {
+          "tipId": "normal",
+          "kisiBasiKurus": 750000
+        },
+        {
+          "tipId": "kendi",
+          "kisiBasiKurus": 550000
+        }
+      ],
+      "musaitlik": {
+        "luks": "az",
+        "normal": "az",
+        "kendi": "az"
+      }
+    },
+    {
+      "id": "ornek-sanat-haftasi-2027",
+      "slug": "sanat-haftasi-2027",
+      "giris": "2027-04-19",
+      "cikis": "2027-04-25",
+      "geceSayisi": 6,
+      "tr": {
+        "ad": "Sanat Haftası",
+        "ustEtiket": "Atölye · Doğa · Müzik",
+        "girisBaslik": "Baharı sanatla karşılayın",
+        "ozet": "Nisan'da, çam ormanının içinde bir hafta boyunca seramik, ebru ve suluboya atölyeleri; sabah yürüyüşleri, ateş başı akşamları ve 23 Nisan'da çocuklarla birlikte açık hava sergisi.",
+        "aciklama": "Atölyeler her sabah çam ağaçlarının altındaki platformda başlar; öğleden sonraları Adrasan koylarına, Likya Yolu'na ya da kampın sessiz köşelerine sizindir. Malzemeler bizden, eserler sizden.",
+        "program": [
+          {
+            "baslik": "Varış ve Tanışma",
+            "altBaslik": "1. Gün · 19 Nisan Pazartesi",
+            "maddeler": [
+              "Kampa geliş ve çadırlara yerleşme",
+              "Tanışma çemberi ve haftanın programı",
+              "Ateş başı akşam yemeği"
+            ],
+            "gorsel": "/media/cadir-sirasi.webp",
+            "gorselAlt": "Çadırlara yerleşme ve\nilk akşam"
+          },
+          {
+            "baslik": "Atölye Günleri",
+            "altBaslik": "2.–5. Gün · 20–23 Nisan",
+            "maddeler": [
+              "Seramik ve çömlek atölyesi",
+              "Ebru ve suluboya atölyeleri",
+              "Sabah yürüyüşleri ve pilates",
+              "23 Nisan: çocuklarla açık hava sergisi"
+            ],
+            "gorsel": "/media/orman-platformu.webp",
+            "gorselAlt": "Çamların altında\natölyeler"
+          },
+          {
+            "baslik": "Koylar ve Kapanış",
+            "altBaslik": "6.–7. Gün · 24–25 Nisan",
+            "maddeler": [
+              "Adrasan koylarında serbest gün",
+              "Kapanış sergisi ve canlı müzik",
+              "Vedalaşma ve dönüş"
+            ],
+            "gorsel": "/media/hero-korsan-koyu.webp",
+            "gorselAlt": "Koylarda bir gün ve\nkapanış sergisi"
+          }
+        ]
+      },
+      "en": null,
+      "kapak": "/media/cadir-sirasi.webp",
+      "gorseller": [
+        "/media/hero-aile.webp",
+        "/media/adrasan-koy.webp"
+      ],
+      "fiyatlar": [
+        {
+          "tipId": "luks",
+          "kisiBasiKurus": 1200000
+        },
+        {
+          "tipId": "normal",
+          "kisiBasiKurus": 900000
+        }
+      ],
+      "musaitlik": {
+        "luks": "musait",
+        "normal": "musait"
+      }
+    }
+  ],
+  "konaklama": [
+    {
+      "tipId": "luks",
+      "ilkGece": "2027-01-04",
+      "sonGece": "2027-04-18",
+      "kisiBasiGecelikKurus": 150000,
+      "musaitlik": "musait"
+    },
+    {
+      "tipId": "normal",
+      "ilkGece": "2027-01-04",
+      "sonGece": "2027-04-18",
+      "kisiBasiGecelikKurus": 100000,
+      "musaitlik": "musait"
+    }
+  ],
+  "iletisim": {
+    "whatsapp": "905365794398"
+  }
+}

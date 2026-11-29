@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.mp4 binary
+# 012-C: sitemap.xml derleme anında bu dosyadan üretilir; satır sonları dahil bayt bayt korunsun (eskisi karışık CRLF/LF).
+src/veri/sitemap-sabit.xml -text

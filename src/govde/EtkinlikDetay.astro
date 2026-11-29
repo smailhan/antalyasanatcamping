@@ -1,0 +1,123 @@
+---
+/**
+ * 012-C: etkinlik detay gövdesi, veriden (siteVerisi). Yerleşim bugünkü yilbasi.html'in aynısı:
+ * hero, giriş bloğu (+ tipe göre kişi başı fiyatlar), geri sayım, gün gün program, kapanış çağrısı.
+ * Metinler o dilde veriden gelir, çevrilmez; sabit arayüz metinleri t() ile sözlükten.
+ */
+import { t, adres, onek, type Dil } from '../i18n/ceviri';
+import { etkinlikMetni, genelMusaitlik, musaitlikEtiketi, type Etkinlik, type SiteVerisi } from '../veri/siteVerisi';
+import {
+  basligiBol, fiyat, geriSayimHedefi, girisBolumu, gorselBasligi, gunDeneyimBasligi, satirlar, sure,
+  tarihAraligi, tatilEtiketi, uzunTarih,
+} from '../veri/etkinlikBicim';
+import { kirintiEtkinlikAdresi, sayfayaGoreli } from '../veri/etkinlikAdres';
+import { gorselOdak } from '../veri/gorselOdak';
+import RezervasyonBaglantisi from '../bilesenler/RezervasyonBaglantisi.astro';
+
+interface Props { dil: Dil; veri: SiteVerisi; e: Etkinlik; ek?: string }
+const { dil, veri, e, ek = '' } = Astro.props;
+const m = etkinlikMetni(e, dil);
+const kok = ek + onek(dil);
+const img = (u: string) => sayfayaGoreli(u, kok);
+const yedek = (i: number) => e.gorseller[i] || e.kapak;
+const h1 = basligiBol(m.ad);
+const giris = girisBolumu(m.aciklama, m.ozet, m.girisBaslik);
+const tatil = tatilEtiketi(e.giris, e.cikis);
+const genel = genelMusaitlik(e);
+const introGorsel = yedek(0);
+const introBaslik = gunDeneyimBasligi(e.geceSayisi + 1, dil) ?? satirlar(m.ustEtiket || m.ad);
+const sayacGorsel = yedek(1);
+const yilbasi = e.slug.startsWith('yilbasi');
+const tipAdi = (id: string) => veri.tipler.find((x) => x.id === id)?.ad[dil] ?? id;
+const fiyatlar = e.fiyatlar.map((f) => ({ ad: tipAdi(f.tipId), tutar: fiyat(f.kisiBasiKurus, dil), durum: e.musaitlik[f.tipId] ?? 'musait' }));
+---
+
+  <!-- ============ PAGE HERO ============ -->
+  <section class="page-hero" data-img={img(e.kapak || introGorsel)}>
+    <div class="page-hero-content">
+      <nav class="breadcrumb" aria-label={t(dil, 'Sayfa yolu')}><a href={ek + adres(dil, 'index.html')}>{t(dil, 'Anasayfa')}</a><span>/</span><a href={ek + kirintiEtkinlikAdresi(veri, dil)}>{t(dil, 'Etkinlikler')}</a><span>/</span>{m.ad}</nav>
+      <h1>{h1[0]}{h1[1] && <><br>{h1[1]}</>}</h1>
+      <p>{tarihAraligi(e.giris, e.cikis, dil)} · {sure(e.geceSayisi, dil)} · Adrasan – Karaöz</p>
+      <a href="#program" class="btn">{t(dil, 'Programı İncele')}</a>
+    </div>
+  </section>
+
+  <main class="grid">
+
+    <!-- Intro -->
+    <div class="row row-b">
+      <div class="text-block reveal">
+        {m.ustEtiket && <span class="eyebrow">{m.ustEtiket}</span>}
+        <h2>{giris.baslik}</h2>
+        {giris.paragraflar.map((p) => <p>{p}</p>)}
+        <p class="teaser-meta"><span>{sure(e.geceSayisi, dil)}</span>{tatil && <span>{t(dil, tatil)}</span>}<span class={genel === 'musait' ? undefined : 'hot'}>{t(dil, musaitlikEtiketi(genel))}</span></p>
+        {fiyatlar.length > 0 && <ul class="fiyat-listesi">
+          {fiyatlar.map((f) => <li class={`fiyat--${f.durum}`}><span class="fiyat-tip">{f.ad}</span><span class="fiyat-durum">{t(dil, musaitlikEtiketi(f.durum))}</span><b>{f.tutar} <small>{t(dil, 'kişi başı')}</small></b></li>)}
+        </ul>}
+        <RezervasyonBaglantisi dil={dil} ek={ek} hedef="rezervasyon" etkinlik={e.slug} paketId={e.id}>{t(dil, 'Bilgi & Rezervasyon')}</RezervasyonBaglantisi>
+      </div>
+      <figure class="tile reveal" style={gorselOdak(introGorsel)} data-img={img(introGorsel)}>
+        <figcaption>{introBaslik.map((s, i) => <>{i > 0 && <br>}{s}</>)}</figcaption>
+      </figure>
+    </div>
+
+    <!-- Countdown banner -->
+    <section class="banner banner--count reveal" data-img={img(sayacGorsel)}>
+      <div class="banner-inner" id="countdown" data-target={geriSayimHedefi(e)}>
+        <span class="banner-eyebrow">{uzunTarih(e.giris, dil)}</span>
+        <h2>{t(dil, yilbasi ? 'Yeni yıla' : 'Etkinliğe')}<br><span data-unit="d">--</span> {t(dil, 'gün')}</h2>
+      </div>
+    </section>
+{m.program.length === 0 && <>
+    <!-- Program -->
+    <div class="row row-b" id="program">
+      <div class="text-block reveal">
+        <h2>{t(dil, 'Program yakında açıklanacak')}</h2>
+        <p>{t(dil, 'Etkinlik takvimimiz yakında burada olacak. Bilgi için bize ulaşın.')}</p>
+      </div>
+      <figure class="tile reveal" style={gorselOdak(e.kapak)} data-img={img(e.kapak)}></figure>
+    </div>
+</>}
+{m.program.map((g, i) => {
+  const gorsel = g.gorsel || yedek(i + 2);
+  const sekil = <figure class="tile reveal" style={gorselOdak(gorsel)} data-img={img(gorsel)}>
+        <figcaption>{gorselBasligi(g).map((s, j) => <>{j > 0 && <br>}{s}</>)}</figcaption>
+      </figure>;
+  const liste = <ul class="program-list">
+          {g.maddeler.map((x) => <li>{x}</li>)}
+        </ul>;
+  return i % 2 === 0
+    ? <>
+    <!-- Day -->
+    <div class="row row-a" id={i === 0 ? 'program' : undefined}>
+      {sekil}
+      <div class="acc-info reveal">
+        <span class="eyebrow">{g.altBaslik}</span>
+        <h3>{g.baslik}</h3>
+        {liste}
+      </div>
+    </div>
+</>
+    : <>
+    <!-- Day -->
+    <div class="row row-b">
+      <div class="text-block reveal">
+        <span class="eyebrow">{g.altBaslik}</span>
+        <h2>{g.baslik}</h2>
+        {liste}
+      </div>
+      {sekil}
+    </div>
+</>;
+})}
+
+    <!-- CTA -->
+    <section class="cta-band reveal">
+      <div>
+        <h2>{t(dil, 'Yerinizi şimdiden ayırtın')}</h2>
+        <p>{t(dil, 'Kontenjanımız sınırlıdır. Detaylı bilgi ve rezervasyon için bizimle iletişime geçin.')}</p>
+      </div>
+      <RezervasyonBaglantisi dil={dil} ek={ek} hedef="iletisim" etkinlik={e.slug}>{t(dil, 'Bize Ulaşın')}</RezervasyonBaglantisi>
+    </section>
+
+  </main>

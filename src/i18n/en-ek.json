@@ -1,0 +1,16 @@
+{
+  "_not": "012-C ile gelen yeni arayüz metinleri. Eski sözlük (en.json, araclar/ceviri-aktar.py ile aktarılır) değişmesin diye ayrı tutulur. Yalnız t() kullanır; sabit gövdelerin çevirisine (govdeyiCevir) karışmaz.",
+  "EN": {
+    "Yerler açık": "Places available",
+    "Dolu": "Fully booked",
+    "kişi başı": "per person",
+    "Resmî tatil": "Public holiday",
+    "Hafta sonu": "Weekend",
+    "Etkinliğe": "Starts in",
+    "Program yakında açıklanacak": "Program coming soon",
+    "Etkinlik takvimimiz yakında burada olacak. Bilgi için bize ulaşın.": "Our event calendar will be here soon. Contact us for details.",
+    "Sanat kampımızdaki özel programlar, atölyeler ve kutlamalar.": "Special programs, workshops and celebrations at our art camp.",
+    "Etkinlik": "Event",
+    "Etkinlik bulunamadı": "Event not found"
+  }
+}

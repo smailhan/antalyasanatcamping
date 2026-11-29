@@ -1,0 +1,18 @@
+---
+/** /en/new-year.html (adres korunur): /yilbasi.html'in İngilizcesi; aynı kurallar (bkz. src/pages/yilbasi.html.astro). */
+import Site from '../../duzen/Site.astro';
+import Govde from '../../govde/Yilbasi.astro';
+import YilbasiYakinda from '../../govde/YilbasiYakinda.astro';
+import EtkinlikDetay from '../../govde/EtkinlikDetay.astro';
+import { siteVerisi, yilbasiEtkinligi, yilbasiDurumu } from '../../veri/siteVerisi';
+import { detaySeo, yilbasiYakindaSeo } from '../../veri/etkinlikSeo';
+export const prerender = false;
+const veri = await siteVerisi();
+const durum = yilbasiDurumu(veri, 'en');
+const e = yilbasiEtkinligi(veri, 'en');
+---
+{durum === 'etkinlik' && e
+  ? <Site dil="en" sayfa="yilbasi.html" seo={detaySeo(veri, e, 'en')} cevir={false}><EtkinlikDetay dil="en" veri={veri} e={e} /></Site>
+  : durum === 'yakinda'
+    ? <Site dil="en" sayfa="yilbasi.html" seo={yilbasiYakindaSeo('en')} cevir={false}><YilbasiYakinda dil="en" /></Site>
+    : <Site dil="en" sayfa="yilbasi.html"><Govde /></Site>}

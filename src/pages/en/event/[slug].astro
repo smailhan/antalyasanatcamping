@@ -1,0 +1,21 @@
+---
+/** /en/event/<slug>: etkinlik detayı (EN). Yalnız `en` dolu etkinlikler. Sunucuda üretilir, ISR ~5 dk. */
+import Site from '../../../duzen/Site.astro';
+import EtkinlikDetay from '../../../govde/EtkinlikDetay.astro';
+import EtkinlikYok from '../../../govde/EtkinlikYok.astro';
+import { siteVerisi, dildekiEtkinlikler, yilbasiEtkinligi } from '../../../veri/siteVerisi';
+import { detaySeo } from '../../../veri/etkinlikSeo';
+import { egikCizgiYonlendirmesi, yokSeo } from '../../../veri/etkinlikSayfa';
+export const prerender = false;
+const yon = egikCizgiYonlendirmesi(Astro.url.pathname);
+if (yon) return Astro.redirect(yon, 301);
+const { slug = '' } = Astro.params;
+const veri = await siteVerisi();
+const e = dildekiEtkinlikler(veri, 'en').find((x) => x.slug === slug);
+if (e && yilbasiEtkinligi(veri, 'en')?.slug === e.slug) return Astro.redirect('/en/new-year.html', 301);
+if (!e && !veri._hata) Astro.response.status = 404;
+const ek = '../';
+---
+{e
+  ? <Site dil="en" sayfa="yilbasi.html" seo={detaySeo(veri, e, 'en')} cevir={false} ek={ek} dilHedefi={`${ek}../etkinlik/${e.slug}`}><EtkinlikDetay dil="en" veri={veri} e={e} ek={ek} /></Site>
+  : <Site dil="en" sayfa="yilbasi.html" seo={yokSeo('en', `en/event/${slug}`)} cevir={false} ek={ek} dilHedefi={`${ek}../etkinlikler`}><EtkinlikYok dil="en" ek={ek} /></Site>}

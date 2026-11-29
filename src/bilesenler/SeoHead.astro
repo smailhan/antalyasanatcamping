@@ -1,0 +1,39 @@
+---
+/** title, description, canonical, hreflang, og:*, twitter:*, preload ve JSON-LD (eski tools/seo.py head_block). */
+import { BASE, SITE, jsonLd, type SayfaSeo } from '../veri/seo';
+interface Props {
+  cfg: SayfaSeo;
+  /** 012-C: sayfa dil kökünden derindeyse (ör. /etkinlik/<slug>) göreli adreslere eklenecek önek. */
+  ek?: string;
+}
+const { cfg, ek = '' } = Astro.props;
+const mutlakMi = (u: string) => /^(https?:)?\/\//.test(u);
+const url = BASE + cfg.path;
+const img = mutlakMi(cfg.image) ? cfg.image : BASE + cfg.image;
+const [locale, localeAlt] = cfg.lang === 'en' ? ['en_US', 'tr_TR'] : ['tr_TR', 'en_US'];
+const p = ek + (cfg.lang === 'en' ? '../' : '');
+// Veriden gelen kök adres (/media/x.webp) sayfaya göreli yazılır (sabit sayfalarla aynı biçim).
+const preload = mutlakMi(cfg.preload) ? cfg.preload : p + cfg.preload.replace(/^\//, '');
+---
+  <title>{cfg.title}</title>
+  <meta name="description" content={cfg.desc}>
+{cfg.robots && <meta name="robots" content={cfg.robots}>}
+  <!-- SEO -->
+  <link rel="canonical" href={url}>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content={locale}>
+{cfg.alt.en !== null && <meta property="og:locale:alternate" content={localeAlt}>}
+  <link rel="alternate" hreflang="tr" href={BASE + cfg.alt.tr}>
+{cfg.alt.en !== null && <link rel="alternate" hreflang="en" href={BASE + cfg.alt.en}>}
+  <link rel="alternate" hreflang="x-default" href={BASE + cfg.alt.tr}>
+  <meta property="og:site_name" content={SITE}>
+  <meta property="og:title" content={cfg.title}>
+  <meta property="og:description" content={cfg.desc}>
+  <meta property="og:url" content={url}>
+  <meta property="og:image" content={img}>
+{cfg.imageBoyut !== false && <><meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630"></>}
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" href={preload} fetchpriority="high">
+  <script is:inline type="application/ld+json" set:html={jsonLd(cfg)}></script>
+  <!-- /SEO -->

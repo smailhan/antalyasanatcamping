@@ -1,0 +1,61 @@
+---
+/**
+ * 012-D2: /kvkk.html ve /en/privacy.html — KVKK aydınlatma metni için YER TUTUCU (A-03, İş 014 C7).
+ * Gerçek metin ürün sahibinden gelince yalnız bu dosyadaki metin değişir.
+ */
+import { adres, onek, type Dil } from '../i18n/ceviri';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const M = {
+  tr: {
+    yol: 'Sayfa yolu', ana: 'Anasayfa', baslik: 'KVKK Aydınlatma Metni', ust: 'Kişisel veriler',
+    taslak: 'Taslak metin; yayından önce güncellenecek.',
+    h2: 'Rezervasyon için kişisel verilerin işlenmesi',
+    p: [
+      'Bu sayfa, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamındaki aydınlatma metni için ayrılmıştır. Kesin metin, veri sorumlusu Ay Işığım Camping tarafından hazırlanarak yayından önce buraya konacaktır.',
+      'Online rezervasyon formunda adınız, cep telefonunuz, e-posta adresiniz ve isteğe bağlı notunuz, rezervasyonunuzun oluşturulması ve sizinle rezervasyon hakkında iletişim kurulması için istenir. Kampta kalacak kişilerin kimlik bilgileri formda değil, girişte alınır.',
+      'Sorularınız için bize iletişim sayfamızdaki bilgilerden ulaşabilirsiniz.',
+    ],
+    iletisim: 'İletişim',
+  },
+  en: {
+    yol: 'Breadcrumb', ana: 'Home', baslik: 'Privacy Notice', ust: 'Personal data',
+    taslak: 'Draft text; it will be updated before publication.',
+    h2: 'Processing of personal data for bookings',
+    p: [
+      'This page is reserved for the privacy notice under the Turkish Personal Data Protection Law No. 6698 (KVKK). The final text will be prepared by the data controller, Ay Işığım Camping, and published here before launch.',
+      'The online booking form asks for your name, mobile phone, email address and an optional note in order to create your booking and to contact you about it. ID details of the guests are not collected on the form; they are taken at check-in.',
+      'If you have any questions, please reach us using the details on our contact page.',
+    ],
+    iletisim: 'Contact',
+  },
+}[dil];
+---
+
+  <!-- ============ PAGE HERO ============ -->
+  <section class="page-hero page-hero--short kvkk-hero" data-img={`${onek(dil)}media/hero-kamp.webp`}>
+    <div class="page-hero-content">
+      <nav class="breadcrumb" aria-label={M.yol}><a href={adres(dil, 'index.html')}>{M.ana}</a><span>/</span>{M.baslik}</nav>
+      <h1>{M.baslik}</h1>
+      <p><strong>{M.taslak}</strong></p>
+    </div>
+  </section>
+
+  <main class="grid">
+    <div class="row">
+      <div class="text-block kvkk-metin">
+        <p class="kvkk-taslak" role="note"><strong>{M.taslak}</strong></p>
+        <span class="eyebrow">{M.ust}</span>
+        <h2>{M.h2}</h2>
+        {M.p.map((x) => <p>{x}</p>)}
+        <a href={adres(dil, 'iletisim.html')} class="btn">{M.iletisim}</a>
+      </div>
+    </div>
+  </main>
+
+<style is:global>
+  .kvkk-hero { height: auto; min-height: clamp(380px, 56vh, 560px); padding-top: 130px; }
+  .kvkk-hero h1 { font-size: clamp(32px, 4.6vw, 72px); }
+  .kvkk-metin { max-width: 860px; }
+  .kvkk-taslak { background: #f6e7cf; color: #6f4910; padding: 12px 16px; margin-bottom: 24px; }
+</style>

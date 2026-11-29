@@ -1,0 +1,78 @@
+---
+/**
+ * Ortak sayfa düzeni: <head> (analitik + SEO), üst menü, gövde, alt bilgi, yukarı düğmesi, main.js.
+ * Sabit gövdeler Türkçe yazılır; İngilizce sayfada eski build_en.py ile aynı kurallarla sözlükten çevrilir.
+ * 012-C: veriden gelen gövdeler (etkinlik sayfaları) zaten iki dilli üretilir, çevrilmez (cevir={false}).
+ */
+import Analitik from '../bilesenler/Analitik.astro';
+import SeoHead from '../bilesenler/SeoHead.astro';
+import UstMenu from '../bilesenler/UstMenu.astro';
+import AltBilgi from '../bilesenler/AltBilgi.astro';
+import { t, onek, govdeyiCevir, EN_SAYFA, type Dil, type TrSayfa } from '../i18n/ceviri';
+import { SAYFALAR, type SayfaSeo } from '../veri/seo';
+import { siteVerisi } from '../veri/siteVerisi';
+import { menuEtkinlikAdresi } from '../veri/etkinlikAdres';
+
+interface Props {
+  dil: Dil;
+  /** Menüde etkin sayfa ve (seo verilmezse) SEO verisinin anahtarı. Etkinlik sayfaları 'yilbasi.html' verir. */
+  sayfa: TrSayfa;
+  /** 012-C: SEO verisi (verilmezse SAYFALAR'dan). */
+  seo?: SayfaSeo;
+  /** 012-C: gövde sözlükle çevrilsin mi (varsayılan evet: sabit gövdeler). */
+  cevir?: boolean;
+  /** 012-C: dil kökünden derin sayfalar için göreli önek (/etkinlik/<slug> -> '../'). */
+  ek?: string;
+  /** 012-C: dil seçici hedefi (sayfaya göreli). */
+  dilHedefi?: string;
+  /** 012-C: menüdeki "Etkinlikler" (dil köküne göreli). Verilmezse derleme/istek anındaki veriden. */
+  etkinlikAdresi?: string;
+  /** 012-D2: menüde etkin görünecek sayfa (verilmezse `sayfa`; null: hiçbiri — ör. rezervasyon ve KVKK sayfaları). */
+  menuEtkin?: TrSayfa | null;
+}
+const { dil, sayfa, seo, cevir = true, ek = '', dilHedefi } = Astro.props;
+const menuEtkin = Astro.props.menuEtkin === undefined ? sayfa : Astro.props.menuEtkin;
+const p = ek + onek(dil);
+const cfg: SayfaSeo = seo ?? SAYFALAR[(dil === 'en' ? `en/${EN_SAYFA[sayfa]}` : sayfa) as keyof typeof SAYFALAR];
+const etkinlikAdresi = Astro.props.etkinlikAdresi ?? menuEtkinlikAdresi(await siteVerisi(), dil);
+let govde = await Astro.slots.render('default');
+if (cevir) govde = govdeyiCevir(dil, govde);
+// 012-C: sabit gövdedeki <!--etkinlik-blok--> ... <!--/etkinlik-blok--> bölgesi, "etkinlik" yuvası doluysa
+// onunla değiştirilir (çevrilmeden; veriden gelen metin zaten o dilde). İşaretler her durumda çıkarılır.
+const yuva = Astro.slots.has('etkinlik') ? (await Astro.slots.render('etkinlik')).trim() : '';
+const BOLGE = /[ \t]*<!--etkinlik-blok-->\n([\s\S]*?)[ \t]*<!--\/etkinlik-blok-->\n/;
+govde = govde.replace(BOLGE, (_m, sabit: string) => (yuva ? yuva + '\n' : sabit));
+---
+<!doctype html>
+<html lang={dil}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<Analitik p={p} />
+<SeoHead cfg={cfg} ek={ek} />
+  <link rel="icon" type="image/png" href={`${p}media/favicon.png`}>
+  <link rel="apple-touch-icon" href={`${p}media/apple-touch-icon.png`}>
+  <meta name="theme-color" content="#1a1f1b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href={`${p}css/style.css`}>
+</head>
+<body>
+
+<div class="frame">
+
+  <!-- ============ HEADER ============ -->
+<UstMenu dil={dil} sayfa={sayfa} ek={ek} etkinlikAdresi={etkinlikAdresi} dilHedefi={dilHedefi} menuEtkin={menuEtkin} />
+<Fragment set:html={govde} />
+<AltBilgi dil={dil} sayfa={sayfa} ek={ek} />
+
+</div>
+
+<button class="to-top" id="toTop" aria-label={t(dil, 'Yukarı çık')}>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 15 6-6 6 6"/></svg>
+</button>
+
+<script is:inline src={`${p}js/main.js`}></script>
+</body>
+</html>

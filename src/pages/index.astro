@@ -1,0 +1,10 @@
+---
+/** Ana sayfa: derleme anında üretilir (PY kararı). #etkinlikler bloğu derleme anındaki veriden ilk etkinliği gösterir; veri yoksa bugünkü blok. */
+import Site from '../duzen/Site.astro';
+import Govde from '../govde/Anasayfa.astro';
+import EtkinlikOzet from '../bilesenler/EtkinlikOzet.astro';
+import { siteVerisi, dildekiEtkinlikler } from '../veri/siteVerisi';
+const veri = await siteVerisi();
+const e = dildekiEtkinlikler(veri, 'tr')[0];
+---
+<Site dil="tr" sayfa="index.html"><Govde /><Fragment slot="etkinlik">{e && <EtkinlikOzet dil="tr" veri={veri} e={e} />}</Fragment></Site>

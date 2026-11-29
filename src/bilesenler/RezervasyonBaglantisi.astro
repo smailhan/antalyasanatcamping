@@ -1,0 +1,27 @@
+---
+/**
+ * Etkinlik sayfalarındaki "Bilgi & Rezervasyon" ve "Bize Ulaşın" düğmeleri TEK bu bileşenden çıkar.
+ * - 012-C: ikisi de iletişim sayfasına gidiyordu.
+ * - 012-D2: hedef="rezervasyon" (Bilgi & Rezervasyon) rezervasyon sayfasına gider ve paket seçili gelir
+ *   (/rezervasyon.html?paket=<id>, /en/booking.html?paket=<id>; id yoksa ?etkinlik=<slug>).
+ *   hedef="iletisim" (Bize Ulaşın, varsayılan) iletişim sayfasında kalır.
+ */
+import { adres, type Dil } from '../i18n/ceviri';
+interface Props {
+  dil: Dil;
+  /** Dil kökünden derin sayfalar için göreli önek. */
+  ek?: string;
+  /** Varsayılan 'iletisim'. */
+  hedef?: 'rezervasyon' | 'iletisim';
+  /** Etkinliğin slug'ı. */
+  etkinlik?: string;
+  /** Etkinlik paketinin kimliği (siteVerisi `id`); rezervasyon sayfasında paketi önseçer. */
+  paketId?: string;
+}
+const { dil, ek = '', hedef = 'iletisim', etkinlik, paketId } = Astro.props;
+const sorgu = paketId ? `?paket=${encodeURIComponent(paketId)}` : etkinlik ? `?etkinlik=${encodeURIComponent(etkinlik)}` : '';
+const href = hedef === 'rezervasyon'
+  ? ek + (dil === 'en' ? 'booking.html' : 'rezervasyon.html') + sorgu
+  : ek + adres(dil, 'iletisim.html');
+---
+<a href={href} class="btn"><slot /></a>

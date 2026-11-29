@@ -1,0 +1,14 @@
+---
+/**
+ * /rezervasyon.html (012-D2). Her istekte sunucuda üretilir (ISR yok: astro.config.mjs isr.exclude).
+ * Ön seçim adres parametreleriyle gelir (?paket=<id> | ?etkinlik=<slug> | ?giris=&cikis=&yetiskin=&cocuk=); istemci okur.
+ */
+import Site from '../duzen/Site.astro';
+import Rezervasyon from '../govde/Rezervasyon.astro';
+import { siteVerisi } from '../veri/siteVerisi';
+import { rezervasyonSeo } from '../veri/yeniSayfaSeo';
+export const prerender = false;
+const veri = await siteVerisi();
+Astro.response.headers.set('cache-control', 'no-store');
+---
+<Site dil="tr" sayfa="iletisim.html" menuEtkin={null} seo={rezervasyonSeo('tr')} cevir={false} dilHedefi="en/booking.html"><Rezervasyon dil="tr" veri={veri} /></Site>

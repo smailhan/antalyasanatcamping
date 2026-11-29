@@ -1,0 +1,33 @@
+---
+/**
+ * 012-C: ana sayfadaki #etkinlikler bloğu, veriden (ilk etkinlik). Yerleşim bugünkü bloğun birebir aynısı.
+ * Derleme anında üretilir (ana sayfa prerender). Veri yoksa ana sayfa bugünkü sabit bloğu gösterir.
+ */
+import { t, onek, type Dil } from '../i18n/ceviri';
+import { etkinlikMetni, genelMusaitlik, musaitlikEtiketi, type Etkinlik, type SiteVerisi } from '../veri/siteVerisi';
+import { kutucukTarihi, sure, tarihAraligi } from '../veri/etkinlikBicim';
+import { etkinlikAdresi, sayfayaGoreli } from '../veri/etkinlikAdres';
+import { gorselOdak } from '../veri/gorselOdak';
+interface Props { dil: Dil; veri: SiteVerisi; e: Etkinlik }
+const { dil, veri, e } = Astro.props;
+const m = etkinlikMetni(e, dil);
+const href = etkinlikAdresi(veri, e, dil);
+const kt = kutucukTarihi(e.giris, dil);
+const genel = genelMusaitlik(e);
+const kapak = e.kapak || e.gorseller[0] || '';
+const etiket = dil === 'en' ? `${m.ad} details` : `${m.ad} detayları`;
+---
+    <!-- Event teaser -->
+    <div class="row row-b" id="etkinlikler">
+      <div class="text-block reveal">
+        <span class="eyebrow">{t(dil, 'Etkinlik')} · {tarihAraligi(e.giris, e.cikis, dil)}</span>
+        <h2>{m.ad}</h2>
+        <p>{m.ozet}</p>
+        <p class="teaser-meta"><span>{sure(e.geceSayisi, dil)}</span><span>Adrasan – Karaöz</span><span class={genel === 'musait' ? undefined : 'hot'}>{t(dil, musaitlikEtiketi(genel))}</span></p>
+        <a href={href} class="btn">{t(dil, 'Programı İncele')}</a>
+      </div>
+      <a class="tile tile-link reveal" href={href} style={gorselOdak(kapak)} aria-label={etiket} data-img={sayfayaGoreli(kapak, onek(dil))}>
+        <span class="tile-date"><b>{kt.gun}</b>{kt.ay}</span>
+        <span class="caption">{t(dil, 'Sanat, doğa, müzik')}<br>{t(dil, 've eğlence')}</span>
+      </a>
+    </div>
